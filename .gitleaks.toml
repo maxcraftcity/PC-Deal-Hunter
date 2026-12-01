@@ -1,0 +1,8 @@
+# gitleaks (https://github.com/gitleaks/gitleaks) with its default rules, plus one narrow exception.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Part model names like ryzen-7-9800x3d or ddr5-32gb-2x16-5200-clna, kept in fields called key or model_key. Not secrets."
+regexTarget = "secret"
+regexes = ['''^(ryzen|core-ultra|core-i[3579]|rtx|gtx|rx|arc|ddr[45])-[a-z0-9-]+$''']

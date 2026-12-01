@@ -1,0 +1,118 @@
+{
+ "label": "Best value: RX 9070 XT",
+ "when": "Nov 30, 2026 at 06:46 PM",
+ "build": {
+  "name": "Best value",
+  "total": 1384.47,
+  "perf": 61,
+  "notes": [
+   "Check before buying: that the graphics card fits the case."
+  ],
+  "items": [
+   {
+    "category": "gpu",
+    "model_name": "Radeon RX 9070 XT",
+    "spec_text": "Radeon RX 9070 XT",
+    "title": "XFX Swift AMD Radeon RX 9070 XT 16GB | White *OC* [Open Box]",
+    "url": "https://www.ebay.com/itm/101",
+    "price": 599.99,
+    "shipping": 0,
+    "total": 599.99,
+    "condition": "Open box",
+    "condition_id": "3000",
+    "item_id": "v1|101|0"
+   },
+   {
+    "category": "psu",
+    "model_name": "850W 80+ Gold PSU",
+    "spec_text": "850W 80+ Gold PSU",
+    "title": "New Corsair RM850e 850W 80 Plus Gold Fully Modular Power Supply",
+    "url": "https://www.ebay.com/itm/102",
+    "price": 99.99,
+    "shipping": 0,
+    "total": 99.99,
+    "condition": "New",
+    "condition_id": "1000",
+    "item_id": "v1|102|0"
+   },
+   {
+    "category": "cpu",
+    "model_name": "Ryzen 7 7700X",
+    "spec_text": "Ryzen 7 7700X",
+    "title": "AMD Ryzen 7 7700X 8-Core AM5 Processor",
+    "url": "https://www.ebay.com/itm/103",
+    "price": 169.0,
+    "shipping": 6.5,
+    "total": 175.5,
+    "condition": "Used",
+    "condition_id": "3000",
+    "item_id": "v1|103|0"
+   },
+   {
+    "category": "ram",
+    "model_name": "DDR5 32GB (2x16GB) 6000 CL30",
+    "spec_text": "DDR5 32GB (2x16GB) 6000 CL30",
+    "title": "=CORSAIR Vengeance 32GB (2x16GB) DDR5 6000MHz CL30",
+    "url": "https://www.ebay.com/itm/104",
+    "price": 94.5,
+    "shipping": 0,
+    "total": 94.5,
+    "condition": "New",
+    "condition_id": "1000",
+    "item_id": "v1|104|0"
+   },
+   {
+    "category": "motherboard",
+    "model_name": "B650 ATX board",
+    "spec_text": "B650 ATX board",
+    "title": "MSI B650 GAMING PLUS WIFI AM5 ATX Motherboard",
+    "url": "https://www.ebay.com/itm/105",
+    "price": 139.99,
+    "shipping": 9.99,
+    "total": 149.98,
+    "condition": "New",
+    "condition_id": "1000",
+    "item_id": "v1|105|0"
+   },
+   {
+    "category": "ssd",
+    "model_name": "NVMe Gen4 2TB SSD",
+    "spec_text": "NVMe Gen4 2TB SSD",
+    "title": "Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD",
+    "url": "https://www.ebay.com/itm/106",
+    "price": 149.99,
+    "shipping": 0,
+    "total": 149.99,
+    "condition": "Excellent - Refurbished",
+    "condition_id": "3000",
+    "item_id": "v1|106|0"
+   },
+   {
+    "category": "case",
+    "model_name": "ATX case",
+    "spec_text": "ATX case",
+    "title": "Montech AIR 903 MAX ATX Mid Tower Case w/ 4 Fans",
+    "url": "https://www.ebay.com/itm/107",
+    "price": 69.99,
+    "shipping": 10.0,
+    "total": 79.99,
+    "condition": "New",
+    "condition_id": "1000",
+    "item_id": "v1|107|0"
+   },
+   {
+    "category": "cooler",
+    "model_name": "Tower cooler",
+    "spec_text": "Tower cooler",
+    "title": "Thermalright Peerless Assassin 120 SE CPU Air Cooler for AM5",
+    "url": "https://www.ebay.com/itm/108",
+    "price": 34.53,
+    "shipping": 0,
+    "total": 34.53,
+    "condition": "New",
+    "condition_id": "1000",
+    "item_id": "v1|108|0"
+   }
+  ]
+ }
+}

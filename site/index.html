@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Deal Hunter: a 4K gaming PC under $1,800, found on eBay</title>
+<meta name="description" content="PC Deal Hunter is a Mac app that searches eBay for the cheapest compatible 4K gaming PC under $1,800, from parts or a prebuilt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --alu: #eef1f4;
+    --panel: #ffffff;
+    --ink: #1c2430;
+    --muted: #5d6877;
+    --mask: #1f6b4f;      /* solder-mask green */
+    --mask-soft: #dcebe4;
+    --led: #e8a33d;       /* status LED amber */
+    --line: #cfd6de;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--alu);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-variation-settings: "wdth" 100;
+  }
+  a { color: var(--mask); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--led); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { padding: 22px 0; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .brand { font-weight: 800; font-variation-settings: "wdth" 115; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
+  nav a { margin-left: 20px; color: var(--muted); text-decoration: none; font-size: .95rem; }
+  nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 48px 0 88px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: start; }
+  h1 {
+    margin: 0 0 24px;
+    font-weight: 800;
+    font-variation-settings: "wdth" 125;
+    font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+    line-height: .98;
+    letter-spacing: -.02em;
+  }
+  .lede { font-size: 1.2rem; color: var(--muted); max-width: 34ch; margin: 0 0 28px; }
+  .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .facts li { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .92rem; }
+
+  /* Build sheet: the memorable element */
+  .sheet {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 26px 26px 22px;
+    box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(28,36,48,.35);
+  }
+  .sheet-head { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .sheet-head h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .sheet-head span { font-size: .85rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td { padding: 8px 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+  td.part { color: var(--muted); width: 30%; font-size: .92rem; padding-right: 12px; }
+  td.item { font-size: .98rem; }
+  td.item small { display: block; color: var(--muted); font-size: .82rem; }
+  td.price { text-align: right; white-space: nowrap; padding-left: 12px; }
+  tr.sum td { border-bottom: none; padding-top: 14px; font-weight: 700; }
+  tr.tax td { color: var(--muted); font-size: .92rem; }
+
+  .meter { margin-top: 18px; }
+  .meter-track { height: 14px; background: var(--alu); border-radius: 7px; overflow: hidden; border: 1px solid var(--line); }
+  .meter-fill { height: 100%; width: 0; background: var(--mask); border-radius: 7px; transition: width 1.4s cubic-bezier(.2,.7,.2,1); }
+  .meter-labels { display: flex; justify-content: space-between; font-size: .88rem; margin-top: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .meter-labels strong { color: var(--mask); }
+  .note { font-size: .82rem; color: var(--muted); margin: 14px 0 0; }
+
+  /* Sections */
+  section.band { padding: 80px 0; border-top: 1px solid var(--line); }
+  section.band.white { background: var(--panel); }
+  h2.title {
+    margin: 0 0 12px;
+    font-weight: 800;
+    font-variation-settings: "wdth" 118;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -.01em;
+  }
+  .intro { color: var(--muted); max-width: 60ch; margin: 0 0 40px; }
+
+  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 56px; }
+  .rule h3 { margin: 0 0 6px; font-size: 1.1rem; font-weight: 700; display: flex; gap: 10px; align-items: center; }
+  .rule h3::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--led); box-shadow: 0 0 0 4px rgba(232,163,61,.18); flex: none; }
+  .rule p { margin: 0; color: var(--muted); max-width: 52ch; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .split p { max-width: 58ch; }
+  .sources { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .sources li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .sources .state { font-size: .9rem; padding: 2px 10px; border-radius: 999px; white-space: nowrap; align-self: start; }
+  .on { background: var(--mask-soft); color: var(--mask); }
+  .off { background: var(--alu); color: var(--muted); }
+
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+  .mode { padding: 26px; }
+  .mode + .mode { border-left: 1px solid var(--line); }
+  .mode h3 { margin: 0 0 8px; font-size: 1.15rem; font-variation-settings: "wdth" 112; }
+  .mode p { margin: 0; color: var(--muted); }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .split { grid-template-columns: 1fr; gap: 40px; }
+    .rules { grid-template-columns: 1fr; }
+    .modes { grid-template-columns: 1fr; }
+    .mode + .mode { border-left: none; border-top: 1px solid var(--line); }
+    nav { display: none; }
+    .hero { padding-top: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .meter-fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">PC Deal Hunter</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it chooses</a>
+      <a href="#data">Where the data comes from</a>
+      <a href="#app">The app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>A 4K gaming PC for under $1,800, pieced together from eBay.</h1>
+        <p class="lede">PC Deal Hunter searches eBay for every part, checks that they work together, and finds the cheapest complete build. It compares that against prebuilt PCs and shows you whichever is the better deal.</p>
+        <ul class="facts">
+          <li>Parts or prebuilt</li>
+          <li>New and good-condition used</li>
+          <li>Tax and shipping included</li>
+          <li>Official eBay APIs only</li>
+        </ul>
+      </div>
+
+      <div class="sheet" aria-labelledby="sheet-title">
+        <div class="sheet-head">
+          <h2 id="sheet-title">Example build sheet</h2>
+          <span>Prices are illustrative</span>
+        </div>
+        <table>
+          <tbody>
+            <tr><td class="part">Graphics card</td><td class="item">Radeon RX 9070 XT, 16GB<small>Used, Very Good</small></td><td class="price">$559</td></tr>
+            <tr><td class="part">Processor</td><td class="item">Ryzen 5 7600<small>New, cooler included</small></td><td class="price">$169</td></tr>
+            <tr><td class="part">Motherboard</td><td class="item">B650 ATX, 4 RAM slots<small>New</small></td><td class="price">$139</td></tr>
+            <tr><td class="part">Memory</td><td class="item">32GB DDR5-6000<small>Used, lifetime warranty brand</small></td><td class="price">$92</td></tr>
+            <tr><td class="part">Storage</td><td class="item">1TB Gen4 NVMe<small>New</small></td><td class="price">$64</td></tr>
+            <tr><td class="part">Power supply</td><td class="item">850W 80+ Gold<small>New, known brand</small></td><td class="price">$99</td></tr>
+            <tr><td class="part">Case</td><td class="item">ATX mid tower<small>Open box</small></td><td class="price">$68</td></tr>
+            <tr class="tax"><td class="part">Shipping + tax</td><td class="item">Estimated 6% sales tax</td><td class="price">$102</td></tr>
+            <tr class="sum"><td class="part">Total</td><td class="item"></td><td class="price">$1,292</td></tr>
+          </tbody>
+        </table>
+        <div class="meter" role="img" aria-label="$1,292 of an $1,800 budget used, $508 left">
+          <div class="meter-track"><div class="meter-fill" data-pct="71.8"></div></div>
+          <div class="meter-labels"><span>$1,292 of $1,800</span><strong>$508 left</strong></div>
+        </div>
+        <p class="note">With money left over, the "fastest" pick spends it on a better graphics card, 2TB storage, or a stronger power supply.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" id="how">
+    <div class="wrap">
+      <h2 class="title">How it chooses</h2>
+      <p class="intro">Cheap listings are easy to find. Cheap listings you can trust, that also fit together, are the hard part. These are the rules every part has to pass.</p>
+      <div class="rules">
+        <div class="rule"><h3>Good condition or nothing</h3><p>New, open box, refurbished, or used in good shape. "For parts," "as-is," "untested" and ex-mining cards are screened out of titles and descriptions.</p></div>
+        <div class="rule"><h3>Trusted sellers</h3><p>Sellers need 98% positive feedback and at least 50 ratings. Buy It Now only, unless you choose to see auctions.</p></div>
+        <div class="rule"><h3>Some parts must be new</h3><p>Power supplies, SSDs and motherboards are new only. Used memory has to come from a brand with a lifetime warranty.</p></div>
+        <div class="rule"><h3>Parts that fit together</h3><p>Socket, memory type and slot count, cooler strength and power draw are checked, so every build it shows can actually be assembled.</p></div>
+        <div class="rule"><h3>Too good to be true is flagged</h3><p>Listings priced far below normal for a part are marked and kept out of builds until you check them yourself.</p></div>
+        <div class="rule"><h3>Prebuilts are read closely</h3><p>Specs are pulled from the title, item specifics and description. If they disagree on the graphics card or processor, the PC doesn't count as a match.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="title">Three answers, not one</h2>
+      <p class="intro">For every graphics card that qualifies, it finds the cheapest complete build, then picks out three.</p>
+      <div class="modes">
+        <div class="mode"><h3>Best value</h3><p>The lowest cost for each unit of 4K performance. A cheaper option within 3% wins.</p></div>
+        <div class="mode"><h3>Cheapest</h3><p>The lowest total that still meets the 4K target, with tax and shipping counted.</p></div>
+        <div class="mode"><h3>Fastest</h3><p>The quickest build that fits the budget, with leftover money put where it helps most.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" id="data">
+    <div class="wrap split">
+      <div>
+        <h2 class="title">Where the data comes from</h2>
+        <p>Every price comes from eBay's official developer APIs, straight from the listing. Nothing is scraped, and no site's bot protection is worked around.</p>
+        <p>More stores will be added only through official channels, such as retailer affiliate feeds. Deal articles may show up as leads, but they're never used to price a build.</p>
+      </div>
+      <ul class="sources">
+        <li><span>eBay Browse and Taxonomy APIs</span><span class="state on">In use</span></li>
+        <li><span>Retailer affiliate product feeds</span><span class="state off">Planned</span></li>
+        <li><span>Deal news feeds, as leads only</span><span class="state off">Planned</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="app">
+    <div class="wrap split">
+      <div>
+        <h2 class="title">The app</h2>
+        <p>PC Deal Hunter is a Mac app written in Python. One button runs the full comparison and opens a report with links to every listing. It can also re-check every few hours and send a notification when prices drop.</p>
+      </div>
+      <div>
+        <p>It's a personal project, built by a student who wanted a 4K gaming PC without overpaying for one. It's tested against more than 500 real listings that tripped up earlier versions.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PC Deal Hunter</span>
+    <span>Not affiliated with or endorsed by eBay.</span>
+  </div>
+</footer>
+
+<script>
+  // Fill the budget meter once, on load.
+  window.addEventListener("load", function () {
+    var fill = document.querySelector(".meter-fill");
+    if (fill) requestAnimationFrame(function () { fill.style.width = fill.dataset.pct + "%"; });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,5112 @@
+[
+{
+"kind": "identify",
+"category": "gpu",
+"title": "ASUS TUF GAMING GEFORCE RTX 4080 SUPER 16GB GDDR6X OC",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4080-super"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "NVIDIA RTX4080SUPER FE 16GB",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4080-super"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "MSI RTX 4080S Gaming X Slim 16GB",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4080-super"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Gigabyte GeForce RTX 4080 16GB Eagle OC",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4080"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "ZOTAC RTX4080 Trinity 16 GB LHR",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4080"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "PNY RTX 4070TI SUPER 16GB VERTO",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4070-ti-super"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "MSI GeForce RTX 4070 Ti SUPER Ventus 3X 16G OC",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4070-ti-super"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Gigabyte RTX 4070 TiSUPER Windforce 16GB",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4070-ti-super"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "ASUS DUAL-RTX4070TIS-O16G GeForce RTX 4070 TI SUPER",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4070-ti-super"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "ASUS Prime GeForce RTX 5070 Ti 16GB GDDR7 OC",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-5070-ti"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "MSI RTX5070TI 16GB Ventus 3X",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-5070-ti"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Sapphire Nitro+ RX 7900XTX 24GB Vapor-X",
+"details": {},
+"expected": {
+"use": true,
+"key": "rx-7900-xtx"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "XFX MERC 310 RADEON RX 7900 XT 20GB",
+"details": {},
+"expected": {
+"use": true,
+"key": "rx-7900-xt"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "PowerColor RX7900GRE 16GB Hellhound",
+"details": {},
+"expected": {
+"use": true,
+"key": "rx-7900-gre"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "ASRock Radeon RX7800XT Challenger 16G",
+"details": {},
+"expected": {
+"use": true,
+"key": "rx-7800-xt"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "AMD Radeon 7800 XT 16GB reference",
+"details": {},
+"expected": {
+"use": true,
+"key": "rx-7800-xt"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "XFX Swift RX 9070XT 16GB Triple Fan",
+"details": {},
+"expected": {
+"use": true,
+"key": "rx-9070-xt"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Sapphire Pulse Radeon RX 9070 16GB GDDR6",
+"details": {},
+"expected": {
+"use": true,
+"key": "rx-9070"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "GIGABYTE GEFORCE RX 7900 GRE GAMING OC 16GB GDDR6",
+"details": {},
+"expected": {
+"use": true,
+"key": "rx-7900-gre"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "ASUS ROG Strix RTX 4080 16GB White - includes support bracket",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4080"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "MSI GeForce RTX 4080 SUPRIM X 16GB with metal backplate",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4080"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Gigabyte RTX 5070 Ti Gaming OC 16GB w/ anti-sag bracket",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-5070-ti"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "ASUS Prime 9070 16GB Graphics Card Computer Gaming",
+"details": {},
+"expected": {
+"use": true,
+"key": "rx-9070"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 16GB - no issues, not for parts, works great",
+"details": {},
+"expected": {
+"use": true,
+"key": "rtx-4080"
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "GeForce RTX 4070 Super 12GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "GeForce RTX 4070 Ti 12GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4070 12GB Founders",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 5070 12GB Ventus 2X",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Radeon RX 7700 XT 12GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Radeon RX 9070 GRE 12GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "XFX RX 9060 XT 8GB Swift",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "XFX RX 9060 XT 16GB Swift",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "MSI RTX 5060 Ti 8GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "MSI RTX 5060 Ti 16GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4060 Ti 16GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "GeForce RTX 3090 24GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Radeon RX 6950 XT 16GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "NVIDIA RTX A4000 16GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Quadro RTX 4000 8GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "NVIDIA RTX 4000 SFF Ada 20GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Radeon Pro W7800 32GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Intel Arc B580 12GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RX 7600 8GB Fighter",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RX 7600 XT 16GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Waterblock for RTX 4080 FE",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "EK-Quantum Vector2 FE RTX 4080 D-RGB Nickel Plexi",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Alphacool Eisblock Aurora RTX 4080 Gaming X Trio",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Cooling Fan for ASUS TUF RTX 4080 Graphics Card",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Heatsink Cooler Fan Assembly MSI RTX 4080 Gaming X Trio",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "12VHPWR cable for RTX 4080",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 laptop GPU mobile MXM 12GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Original box for RTX 4080 Super no card",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 Super FE box and manual",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Gaming PC RTX 4080 32GB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 PCB only no core",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 Faceplate Shroud",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Gigabyte RTX 4080 16GB - no box untested",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 no returns as is",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 16GB Does not work",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 defective no video output",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 16GB HDMI port dead",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 16GB cracked PCB",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 faulty - needs repair",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "MSI RTX 4080 shows artifact lines",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 not tested",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 16GB no power",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 one fan rattle and crashes under load",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 nonworking",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 parts/repair",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "RTX 4080 no signal",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "gpu",
+"title": "Dell Alienware RTX 4080 OEM Fan and Heat Sink Module",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 7 7700 8-Core AM5 Tray",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-7-7700"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD RYZEN 7 7700X 4.5GHz",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-7-7700x"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "Ryzen 5 7600X OEM tray no cooler needed",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600x"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600 100-000001015",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600X3D Micro Center",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600x3d"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "Ryzen5 7600",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 7 7800X3D CPU",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-7-7800x3d"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "RYZEN 7 9800 X3D",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-7-9800x3d"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 9600X Granite Ridge",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-9600x"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "Ryzen 5 9600 65W",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-9600"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "Intel Core Ultra 7 265K LGA1851",
+"details": {},
+"expected": {
+"use": true,
+"key": "core-ultra-7-265k"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "Intel Core Ultra 5 245K",
+"details": {},
+"expected": {
+"use": true,
+"key": "core-ultra-5-245k"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600 with Wraith Stealth cooler",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600",
+"includes_cooler": true
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600 Processor + Wraith Stealth Cooler",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600",
+"includes_cooler": true
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600 w/ Wraith Stealth Cooler",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600",
+"includes_cooler": true
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 7 7700X CPU Only - No Cooler",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-7-7700x",
+"includes_cooler": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600 CPU (cooler not included)",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600",
+"includes_cooler": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600 boxed with Wraith cooler not included",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600",
+"includes_cooler": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600 with box, missing Wraith Stealth",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600",
+"includes_cooler": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600 CPU Processor Socket AM5- Pulled Out of Pre-built, Never Used",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600 CPU Processor Model 100-000001015 Desktop PC Chip",
+"details": {},
+"expected": {
+"use": true,
+"key": "ryzen-5-7600"
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "Intel Core i5-13400F LGA1700",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 7 5800X3D AM4",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 5600",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "Ryzen 7 7735HS mobile",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 7 7700 with ASUS B650 motherboard 32GB RAM",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 5 7600 + B650 combo",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 7 7800X3D Engineering Sample ES QS 100-000000910",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 7 7700X delidded",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AMD Ryzen 7 7700X DEAD for collectors",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "Wraith Prism cooler for Ryzen 7 7700",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "Ryzen 7 7800X3D empty box",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "AM5 contact frame for Ryzen 7 7800X3D",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cpu",
+"title": "Ryzen 7 7700X cracked IHS does not post",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "MSI MAG B650 TOMAHAWK WIFI AM5 ATX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true,
+"socket": "AM5",
+"form_factor": "ATX"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASUS ROG STRIX B650E-F GAMING WIFI ATX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true,
+"chipset": "B650E"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "GIGABYTE B650M AORUS ELITE AX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true,
+"form_factor": "Micro-ATX"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASRock X870E Nova WiFi ATX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true,
+"chipset": "X870E"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASUS PRIME X670-P WIFI ATX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true,
+"chipset": "X670"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "MSI B850 GAMING PLUS WIFI ATX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true,
+"chipset": "B850"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "GIGABYTE X870 EAGLE WIFI7 AM5 LGA 1718 ATX DDR5",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true,
+"chipset": "X870"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASUS TUF GAMING B850M-PLUS WIFI",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true,
+"form_factor": "Micro-ATX"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "MSI PRO Z890-P WIFI ATX LGA1851",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true,
+"socket": "LGA1851"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASUS TUF GAMING B650-PLUS WIFI AM5 ATX Gaming Desktop Motherboard",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASRock X670E Taichi E-ATX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true,
+"form_factor": "E-ATX"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "MSI MAG B650 TOMAHAWK WIFI",
+"details": {
+"Number of Memory Slots": "4",
+"Form Factor": "ATX"
+},
+"expected": {
+"use": true,
+"form_factor": "ATX"
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "GIGABYTE B650 AORUS ELITE AX ATX AM5 Gaming Motherboard *NEW Damaged Box*",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASUS ROG STRIX B650E-I GAMING WIFI Mini-ITX",
+"details": {
+"Number of Memory Slots": "2"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "MSI B650I EDGE WIFI ITX",
+"details": {
+"Number of Memory Slots": "2"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASRock B650M-HDV/M.2",
+"details": {
+"Number of Memory Slots": "2"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "GIGABYTE A620I AX ITX",
+"details": {
+"Number of Memory Slots": "2"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASUS PRIME B550M-A AM4",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "MSI PRO B760M-A DDR4",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "MSI Z790 TOMAHAWK ATX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "H810M LGA1851 mATX",
+"details": {
+"Number of Memory Slots": "2"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "B650 AM5 motherboard + Ryzen 5 7600 combo ATX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "IO Shield for MSI B650 TOMAHAWK ATX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "WiFi 7 Gaming Motherboard Antenna for PC ATX, Compatible with X870 & Z890",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASUS ROG DIMM.2 HS GEN4 V4 FOR CROSSHAIR X870E EXTREME E-ATX",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "JGINYUE B650M PRO AM5 M-ATX",
+"details": {
+"Memory Slots": "DDR5, 2 x DIMM"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASUS B650E-F ATX BIOS chip",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "MSI B650 TOMAHAWK ATX M.2 heatsink only",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASRock B650M ATX BMC bios corrupted no post",
+"details": {
+"Number of Memory Slots": "4"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "motherboard",
+"title": "ASRock B650M-X mATX AM5",
+"details": {
+"Number of Memory Slots": "4",
+"Number of M.2 Slots": "1"
+},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "CORSAIR VENGEANCE DDR5 32GB (2x16GB) 6000MHz CL36",
+"details": {},
+"expected": {
+"use": true,
+"cl": 36,
+"speed": 6000
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "G.SKILL Trident Z5 Neo 32GB 2x16GB DDR5-6000 CL30 EXPO",
+"details": {},
+"expected": {
+"use": true,
+"cl": 30
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Kingston FURY Beast 64GB (2 x 32GB) DDR5 5600",
+"details": {},
+"expected": {
+"use": true,
+"total_gb": 64
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Crucial 48GB Kit (2x24GB) DDR5-5600",
+"details": {},
+"expected": {
+"use": true,
+"total_gb": 48
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "TeamGroup T-Force Delta 32GB Kit (16GBx2) DDR5 6000",
+"details": {},
+"expected": {
+"use": true,
+"total_gb": 32
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Samsung DDR5 5600 32GB 16GB x 2 UDIMM",
+"details": {},
+"expected": {
+"use": true,
+"total_gb": 32
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "32GB (2x16) DDR5 6000 G.Skill Flare X5",
+"details": {},
+"expected": {
+"use": true,
+"total_gb": 32
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Patriot 32GB DDR5 RAM 6000MHz CL36 2x16GB Gaming Desktop Memory Kit UDIMM",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Corsair Dominator 32GB (2x16GB) DDR 5 5200",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "A-Tech 32GB 2x16GB DDR5 5600 Desktop PC Memory",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "XPG Lancer 2 X 16GB DDR5 6000 MT/s C30",
+"details": {},
+"expected": {
+"use": true,
+"cl": 30
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Corsair Dominator Platinum RGB 32GB (2x16GB) RAM DDR5 5200MHz CMT32GX5M2B5200C40",
+"details": {},
+"expected": {
+"use": true,
+"cl": 40
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Corsair 32GB (2x16GB) DDR4 3600",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Kingston 32GB (4x8GB) DDR5 5200",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Crucial 32GB (1x32GB) DDR5 5600",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Crucial 16GB (2x8GB) DDR5 5600",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Corsair Vengeance 32GB (2x16GB) DDR5 SODIMM 4800",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Crucial 32GB 2x16GB DDR5 SO-DIMM",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Crucial 32GB Kit (2x16GB) DDR5 5600 SO DIMM",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Samsung 64GB (2x32GB) DDR5 4800 ECC RDIMM",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "SK Hynix 64GB (2x32GB) DDR5-4800 ECC Registered Server RAM",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Micron 32GB 2x16GB DDR5 4800 RDIMM PC5-38400R",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "RAM Micron 32GB Kit 2x16GB DDR5-6400 CSODIMM PC5-6400B MTC8C1084S1VC64BD1",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Gigabyte Aorus 17 XE5 Corsair 32GB 2x16GB DDR5 4800MHz RAM CMSX32GX5M2A4800C40",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "32GB 2x16GB DDR5 262-pin memory Samsung M425R2GA3BB0",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "DDR5 32GB (2x16GB) RGB dummy kit light enhancement",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "DDR5 RAM heatsink cooler 2x16GB 32GB vest",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Corsair Light Enhancement Kit DDR5 2x16GB no memory",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Crucial LPCAMM2 32GB DDR5",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ram",
+"title": "Kingston FURY Impact 32GB (2x16GB) DDR5 5600 PnP",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Samsung 990 PRO 2TB NVMe M.2",
+"details": {},
+"expected": {
+"use": true,
+"capacity_tb": 2.0,
+"pcie_gen": 4
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "WD_BLACK SN850X 1TB",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Crucial T705 2TB PCIe Gen5 NVMe M.2",
+"details": {},
+"expected": {
+"use": true,
+"pcie_gen": 5
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Kingston NV3 1TB PCIe 4.0 NVMe",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Crucial P310 1TB NVMe PCIe Gen4",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "TEAMGROUP MP44L 1TB NVMe PCIe Gen4x4",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Samsung 990 PRO 2TB w/ Heatsink PCIe 4.0 NVMe PS5 Compatible",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "WD_BLACK SN850X 2TB NVMe PCIe Gen4 up to 7300MB/s Read",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Patriot P410 1TB M.2 2280 PCIe Gen4 x4 NVMe SSD PC/Laptop",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "BIWIN NV7400 1TB SSD Gen4x4, Read Speed up to 7450MB/s NVMe",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Lexar NM790 1TB M.2 PCIe Gen4 NVMe, Compatible with PS5, laptops",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "S78-440L330-P83 - 1TB Pcie GEN4X4 Nvme m.2-2280 Hard Drive SSD",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Kingston KC3000 1024GB PCIe 4.0 NVMe",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Addlink 1TB PCIe 4 x4 NVMe SSD M.2 2280 Gen 4",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Samsung 970 EVO Plus 1TB NVMe PCIe 3.0",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Crucial P3 1TB NVMe PCIe 3.0",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Samsung 870 EVO 1TB SATA 2.5",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "WD Blue SA510 1TB M.2 SATA",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Samsung T7 1TB Portable SSD NVMe",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Samsung 990 PRO 500GB NVMe",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "M.2 NVMe enclosure USB 1TB Gen4",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Kioxia CD6 1.92TB U.3 NVMe PCIe Gen4 SSD",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Intel D7-P5520 3.84TB U.2 NVMe PCIe 4.0 SSD",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Samsung PM9A3 1.92TB E1.S NVMe PCIe Gen4",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Micron 7450 PRO 1.92TB M.2 22110 NVMe PCIe Gen4",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "PNY CS2142 1TB M.2 2230 NVMe Gen4 x4 SSD",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "Compatible with Micron 1TB NVMe PCIe Gen4x4 M.2 2242 SS30",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "M.2 NVMe SSD Heatsink for 1TB 2TB Gen4 990 PRO",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "ssd",
+"title": "CFexpress Type B 1TB PCIe Gen4 NVMe",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "CORSAIR RM850e 850W 80+ Gold ATX 3.1",
+"details": {},
+"expected": {
+"use": true,
+"watts": 850,
+"rating": "Gold",
+"atx3": true
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "MSI MAG A1000GL PCIE5 1000W 80 Plus Gold 12V-2x6",
+"details": {},
+"expected": {
+"use": true,
+"watts": 1000
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "SAMA G1000W ATX 3.1 Power Supply, 80 PLUS Gold & Cybenetics Platinum Certified",
+"details": {},
+"expected": {
+"use": true,
+"rating": "Gold"
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "NZXT C850 Gold 850 Watt ATX 3.1",
+"details": {},
+"expected": {
+"use": true,
+"watts": 850
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "850-Watt Gold ATX 3.1 Gen 5 Modular Power Supply",
+"details": {},
+"expected": {
+"use": false,
+"watts": 850
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "be quiet! Straight Power 12 850W 80 Plus Platinum ATX 3.0",
+"details": {},
+"expected": {
+"use": true,
+"rating": "Platinum"
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "Seasonic PRIME TX-1000 1000W Titanium",
+"details": {},
+"expected": {
+"use": true,
+"rating": "Titanium"
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "EVGA SuperNOVA 850 G6 850W 80 Plus Gold",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "darkFlash PMT850 850W Full Modular ATX PSU 80 Plus Gold ATX12V v3.1",
+"details": {},
+"expected": {
+"use": true,
+"atx3": true
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "Corsair RM850x 850W Gold power supply includes extension cables",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "EVGA 750W Gold",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "Thermaltake 850W 80+ Bronze",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "Corsair CX850 850W 80 Plus Bronze gold-plated connectors",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "850W power supply no rating",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "Cable kit for Corsair RM850x 850W Gold",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "HP 865414-B21 1000W Platinum Flex Slot Hot Plug Server Power Supply",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "Dell PowerEdge 1100W 80 Plus Platinum Redundant PSU",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "Dell Alienware Aurora R15 1000W 80 Plus Platinum OEM Power Supply proprietary",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "2000W 80 Plus Gold mining rig ETH power supply 12 GPU",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "CORSAIR SF850 850W SFX 80+ Gold",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "1000W UPS battery backup Gold",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "FSP 850W 80+ Gold TFX power supply",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "psu",
+"title": "Silverstone 850W Gold 1U Flex ATX",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Corsair 4000D Airflow Tempered Glass Mid-Tower ATX Case",
+"details": {},
+"expected": {
+"use": true,
+"max_board": "ATX"
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "NZXT H5 Flow Compact ATX Mid-Tower Airflow PC Case",
+"details": {},
+"expected": {
+"use": true,
+"max_board": "ATX"
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "NZXT H5 Flow RGB ATX Mid Tower PC Case Black",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "NZXT - H6 Flow ATX Mid-Tower PC Case with Dual Chamber - White",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Montech X3 Mesh ATX Mid-Tower Gaming PC Case 6 RGB Fans",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Mid Tower ATX Gaming Computer Case Tempered Glass",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "DIYPC DIY-V3-ATX Black USB3.0 ATX Mid Tower Computer Case w/ 1 x 120mm Fan",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "ATX Mid Tower Computer Case - Black, USB 3.0, 1 x 120mm Rear Fan, DIY Build",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "XPG Defender ATX Mid Tower Chassis Desktop Computer Case",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Phanteks Eclipse G360A E-ATX Mid Tower",
+"details": {},
+"expected": {
+"use": true,
+"max_board": "E-ATX"
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Cooler Master Q300L Micro-ATX Tower Case",
+"details": {},
+"expected": {
+"use": true,
+"max_board": "Micro-ATX"
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Zalman i4 Mid-Tower ATX, M-ATX, m-ITX PC Case - Black",
+"details": {},
+"expected": {
+"use": true,
+"max_board": "ATX"
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Sama V60 Mid-Tower ATX/mATX PC Case",
+"details": {},
+"expected": {
+"use": true,
+"max_board": "ATX"
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Thermaltake TR300; Mid Tower; ATX/mATX/mITX Support",
+"details": {},
+"expected": {
+"use": true,
+"max_board": "ATX"
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Phanteks Enthoo Pro M ATX Tower Case",
+"details": {},
+"expected": {
+"use": true,
+"max_board": "ATX"
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Fractal Design Pop Air ATX Case TG",
+"details": {},
+"expected": {
+"use": true,
+"max_board": "ATX"
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Phanteks Eclipse P500A ATX PC Case",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Lian Li LANCOOL 216 ATX PC Case Airflow RGB",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Lian Li O11 Dynamic EVO ATX Mid Tower with vertical GPU riser support",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Fractal North ATX mid tower with fans pack included",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Open Frame ATX Test Bench Tower",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "6 GPU mining rig tower ATX",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "ATX mid tower carrying case bag",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Antec Dark League DF700 FLUX Mid Tower ATX PC Case - Black* Missing Side Panel",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "[WHITE] [Missing Tempered Glass] Corsair iCUE 4000X RGB Mid-Tower ATX Case",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Phanteks Enthoo Pro M ATX Tower Case - Missing side door",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Corner Glass Panel ONLY for HYTE Y60 ATX Mid-Tower Case",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Front panel for NZXT H510 ATX Mid Tower",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Tempered glass side panel Corsair 4000D Mid Tower ATX",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Dell XPS 8940 barebone case ATX tower front bezel",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Cracked glass Corsair 4000D Mid Tower ATX Case",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "case",
+"title": "Lian Li O11 Dynamic mid tower ATX dust filter kit",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Thermalright Peerless Assassin 120 SE CPU Cooler AM5 LGA1700",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Noctua NH-D15 AM5 165mm CPU cooler",
+"details": {},
+"expected": {
+"use": true,
+"height_mm": 165
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "ARCTIC Liquid Freezer III 360 AIO AM5",
+"details": {},
+"expected": {
+"use": true,
+"type": "AIO",
+"radiator_mm": 360
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "DeepCool AK400 CPU Air Cooler AM4/AM5",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Corsair H100i 240mm All-in-One Liquid CPU Cooler AM5",
+"details": {},
+"expected": {
+"use": true,
+"type": "AIO"
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Cooler Master Hyper 212 Black AM5 LGA1700",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Thermalright Phantom Spirit 120 SE AM5 mounting brackets included",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "ID-COOLING SE-214-XT AM5 CPU cooler with mounting kit",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "AMD Wraith Prism AM4 AM5 CPU Cooler Copper Heatpipes",
+"details": {},
+"expected": {
+"use": true
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "AMD Wraith Stealth AM4 only cooler",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Intel LGA1700 CPU Cooler Stock Fan Laminar RM1",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Noctua NH-U12S LGA1151 LGA1200 CPU cooler Intel only",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Dynatron LGA 3647 1U server CPU cooler heatsink",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Cooler Master Mobius 120P ARGB 120mm PC Fan",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Cooler Master SickleFlow 120 V2 Case Cooling Fan",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "ARCTIC P12 PWM PST 120mm PC Fan Cooler 5 pack",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "NM-M1-MP78, CPU Cooler Mounting-Kit for AMD AM5/AM4 and Intel LGA1851/LGA1700",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "NVMe M.2 heatsink cooler",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Noctua NT-H2 thermal paste for CPU cooler",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "CPU Cooler 240mm AIO AM5 no mounting hardware pump dead",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "AM4 AIO 240mm liquid cooler",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "DeepCool 120mm cooler TR4 sTRX4 Threadripper",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "240mm radiator only for AIO water cooling AM5",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "identify",
+"category": "cooler",
+"title": "Cooler Master MasterLiquid 240 Core II 240mm AIO Cooler-Open Box, Incomplete Kit",
+"details": {},
+"expected": {
+"use": false
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Ryzen 7 7700X RTX 4080 16GB 32GB DDR5 1TB NVMe",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 4080",
+"ram_gb": 32
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC 16GB RTX 4080 i7-13700K 32GB DDR5 2TB SSD",
+"details": {},
+"expected": {
+"verdict": "meets",
+"ram_gb": 32,
+"storage_tb": 2.0
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Custom PC RTX 4070 Ti Super 16GB 32GB DDR5 i7-14700F 1TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 4070 Ti Super",
+"ram_gb": 32
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4070 TiSuper i5-14400F 32GB RAM 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 4070 Ti Super"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7900XT 20GB Ryzen 5 7600 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RX 7900 XT",
+"ram_gb": 32
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX7900XTX Ryzen 7 7800X3D 32GB DDR5 2TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RX 7900 XTX"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "SKYTECH Gaming PC RX 9070XT Ryzen 5 7600X 32GB DDR5 1TB NVMe",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RX 9070 XT"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 5070Ti Ryzen 7 9800X3D 32GB DDR5 6000 2TB Gen4 NVMe",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 5070 Ti"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Ryzen 5 7600 RX 7800 XT 32GB (2x16GB) DDR5 1TB NVMe",
+"details": {},
+"expected": {
+"verdict": "meets",
+"ram_gb": 32
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Ryzen 5 7600 RX 7800 XT 2x16GB DDR5 1TB NVMe",
+"details": {},
+"expected": {
+"verdict": "meets",
+"ram_gb": 32
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 7 7700 32GB 2x16GB DDR5 6000MHz 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "meets",
+"ram_gb": 32
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC R7 7700 RX 7800 XT 32GB DDR5 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RX 7800 XT"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC R7 7800X3D RX 7900 XT 32GB DDR5 1TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RX 7900 XT"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC R9 7900 RTX 4080 32GB DDR5 2TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 4080"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-14700K 32GB DDR5 6800 MHz 1TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 4080"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC i9-13900K RTX 4080 Super 64GB DDR5 2TB NVMe + 4TB HDD",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 4080 Super"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "HP OMEN 45L i7-13700K RTX 4080 32GB RAM 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 4080"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Alienware Aurora R16 i7-14700F RTX 4070 Ti Super 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 4070 Ti Super"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Lenovo Legion Tower 7 i9-14900KF RTX 4080 Super 32GB 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 4080 Super"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Core Ultra 7 265K RX 9070 32GB DDR5 1TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"cpu": "Core Ultra 7 265K"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Ryzen 5 5600X RX 7800 XT 32GB DDR4 1TB NVMe",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RX 7800 XT"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC 5700X3D RX 7900 GRE 32GB RAM 1TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RX 7900 GRE"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming Desktop i5-12400F RX 7800XT 32GB 1TB NVMe Win 11",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RX 7800 XT"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 7 7700X 32GB RAM 1TB SSD - never used for mining",
+"details": {},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 5 7600, 32G RAM 1T SSD",
+"details": {},
+"expected": {
+"verdict": "meets",
+"ram_gb": 32
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 16GB VRAM i7-13700K 32GB RAM 1TB M.2",
+"details": {},
+"expected": {
+"verdict": "meets",
+"ram_gb": 32
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT 16GB memory Ryzen 7 7700 32GB DDR5 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "meets",
+"ram_gb": 32
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 5070 Ti Ryzen 7 7700X 32GB 1TB",
+"details": {
+"localizedAspects": [
+{
+"name": "GPU",
+"value": "NVIDIA GeForce RTX 5070 Ti"
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+},
+{
+"name": "SSD Capacity",
+"value": "1 TB"
+},
+{
+"name": "Maximum RAM Capacity",
+"value": "128 GB"
+}
+]
+},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 9070 XT",
+"details": {
+"localizedAspects": [
+{
+"name": "Processor",
+"value": "AMD Ryzen 7 7700X"
+},
+{
+"name": "GPU",
+"value": "AMD Radeon RX 9070 XT"
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+},
+{
+"name": "SSD Capacity",
+"value": "1 TB"
+}
+]
+},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "CyberPowerPC RTX 4080",
+"details": {
+"localizedAspects": [
+{
+"name": "Processor",
+"value": "Intel Core i7 13th Gen."
+},
+{
+"name": "GPU",
+"value": "NVIDIA GeForce RTX 4080"
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+},
+{
+"name": "SSD Capacity",
+"value": "2 TB"
+}
+]
+},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4070 Ryzen 7 7700X 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "near",
+"gpu": "RTX 4070"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4070 Super i7-13700F 32GB RAM 1TB",
+"details": {},
+"expected": {
+"verdict": "near",
+"gpu": "RTX 4070 Super"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4070 Ti i7 13700K 32GB 2TB",
+"details": {},
+"expected": {
+"verdict": "near",
+"gpu": "RTX 4070 Ti"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 5070 Ryzen 5 9600X 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "near",
+"gpu": "RTX 5070"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 3090 24GB i9-12900K 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "near",
+"gpu": "RTX 3090"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 6950XT Ryzen 7 5800X 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "near",
+"gpu": "RX 6950 XT"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-9700K 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 5 3600 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 5 7600 16GB DDR5 1TB",
+"details": {},
+"expected": {
+"verdict": "near",
+"ram_gb": 16
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 5 7600 32GB DDR5 512GB SSD",
+"details": {},
+"expected": {
+"verdict": "near",
+"storage_tb": 0.512
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 5 7600 32GB DDR5 500GB NVMe + 1TB HDD",
+"details": {},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 5 7600 32GB DDR5 1TB HDD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 5 7600 32GB RAM 2TB Hard Drive",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 Core i7 32GB RAM 1TB",
+"details": {
+"localizedAspects": [
+{
+"name": "Processor",
+"value": "Intel Core i7 4th Gen."
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+}
+]
+},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 32GB RAM 1TB SSD",
+"details": {
+"localizedAspects": [
+{
+"name": "Processor",
+"value": "Intel Core i7 8th Gen."
+}
+]
+},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7 9th gen 32GB RAM 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT AMD FX-8350 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Intel Pentium G6400 32GB 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT AMD Athlon 3000G 32GB 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT AMD A10-7870K 32GB 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-920 32GB 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 Core 2 Quad Q9550 32GB 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Intel Celeron G5905 RX 7800 XT 32GB 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Dell Precision T5810 Xeon E5-2690 v4 RTX 4080 32GB 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "HP Z440 Workstation E5-1650 v3 RX 7800 XT 32GB 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 supports up to 128GB RAM 16GB installed i7-13700K 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near",
+"ram_gb": 16
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K 16GB RAM upgradeable to 64GB RAM 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near",
+"ram_gb": 16
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4060 Ti 8GB i5-13400F 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 3060 12GB i5-12400F 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "below"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Intel Arc B580 12GB Ryzen 5 7600 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "below"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Arc A770 16GB i5-13400 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "below"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC GTX 1080 Ti i7-8700K 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "below"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Workstation RTX 4000 Ada i9 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "below"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7600 Ryzen 5 7600 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "below"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 5060 Ti 8GB Ryzen 5 7600 16GB 1TB",
+"details": {},
+"expected": {
+"verdict": "below"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 9060 XT 8GB Ryzen 5 7600 16GB 1TB",
+"details": {},
+"expected": {
+"verdict": "below"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 9060 XT 16GB Ryzen 5 7600 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 5060 Ti 16GB Ryzen 5 7600 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT 32GB RAM 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "unverified",
+"cpu": null
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 9070 AMD Ryzen 7 32GB RAM 1TB SSD Windows 11 PRO",
+"details": {
+"localizedAspects": [
+{
+"name": "Processor",
+"value": "AMD Ryzen 7"
+}
+]
+},
+"expected": {
+"verdict": "unverified"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Intel Core i7 RTX 4080 32GB RAM 1TB",
+"details": {
+"localizedAspects": [
+{
+"name": "Processor",
+"value": "Intel Core i7"
+}
+]
+},
+"expected": {
+"verdict": "unverified"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "RTX 4060 / 4070 / 4080 Gaming PC i7 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "unverified"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Ryzen 7 7700X 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "unverified"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K",
+"details": {},
+"expected": {
+"verdict": "unverified"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "NVIDIA RTX A4000 workstation Xeon W 64GB 1TB",
+"details": {},
+"expected": {
+"verdict": "unverified",
+"gpu": null
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "iBUYPOWER Gaming Desktop GeForce RTX i5 16GB 1TB",
+"details": {},
+"expected": {
+"verdict": "unverified"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K up to 64GB RAM up to 4TB SSD",
+"details": {},
+"expected": {
+"verdict": "unverified"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 ready i7-13700K 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Custom PC i7-13700K 32GB DDR5 1TB SSD RTX 4080 compatible",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC i7-13700K 32GB DDR5 1TB supports RTX 4080",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 3060 (RTX 4080 upgrade available) i5-13400F 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "unverified"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "ASUS ROG NUC 970 Core Ultra 9 185H RTX 4080 32GB 1TB",
+"details": {},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "ASUS ROG NUC 2025 Core Ultra 9 275HX RTX 5070 Ti 32GB DDR5 1TB SSD",
+"details": {},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "ROG Strix G16 Core Ultra 9 275HX RTX 5070 Ti 32GB 1TB",
+"details": {},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Razer Blade 16 i9 RTX 4080 32GB 1TB",
+"details": {},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Alienware m18 i9-13980HX RTX 4080 32GB 1TB",
+"details": {},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Intel NUC 13 Extreme i9-13900K mini RTX 4080 mobile 32GB 1TB",
+"details": {},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "HP ENVY 34 All-in-One RTX 4080 Max-Q i9-11900 32GB 1TB",
+"details": {},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Minisforum AtomMan G7 Ti i9-14900HX RTX 4070 32GB 1TB",
+"details": {},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming Laptop RTX 4080 32GB 1TB i9-13980HX",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Lenovo Legion Pro 7i notebook RTX 4080 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC i7-13700K 32GB DDR5 1TB no GPU (was RTX 4080)",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 not included i7-13700K 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC i7-13700K 32GB 1TB RTX 4080 GPU sold separately",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC ready for RTX 4080, does not include graphics card i7 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC i7-13700K 32GB 1TB minus GPU RTX 4080 box",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 without a GPU i7 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 GPU removed i7-13700K 32GB 1TB",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "PC case from RTX 4080 build - case only",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K no RAM included 1TB",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K 32GB no SSD",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K 32GB 1TB - needs repair",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K 32GB 1TB won't turn on",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K 32GB 1TB does not power on",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K 32GB 1TB crashes / overheats",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K 32GB 1TB BIOS locked",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 5 7600 32GB 1TB empty shell",
+"details": {},
+"expected": {
+"verdict": "rejected"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K 32GB RAM 1TB SSD + 27in Monitor, Keyboard, Mouse bundle",
+"details": {},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "RTX 4080 Gaming PC i7-13700K 32GB 1TB SSD, no hard drive noise",
+"details": {},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080 i7-13700K 32GB 1TB SSD ready to ship",
+"details": {},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC RX 7800 XT Ryzen 5 7600 32GB 1TB, RGB shell case",
+"details": {},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Dell OptiPlex 7010 i7-13700 RX 7800 XT 32GB 1TB SSD Gaming PC",
+"details": {},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Dell OptiPlex 7050 i7-7700 RX 7800 XT 32GB 1TB SSD Gaming PC",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Refurbished Dell OptiPlex i5-6500 RTX 4080 32GB 1TB SSD",
+"details": {},
+"expected": {
+"verdict": "near"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "ASUS ROG Strix GT35 i9-13900KF RTX 4080 32GB DDR5 2TB",
+"details": {},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "CLX SET Gaming PC Ryzen 9 7900X3D RX 7900 XTX 32GB 2TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RX 7900 XTX"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Ryzen 9 9900X RTX 5080 32GB DDR5 2TB",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RTX 5080"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Threadripper 7960X Workstation RTX 4080 64GB 2TB SSD",
+"details": {},
+"expected": {
+"verdict": "meets"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Velztorm Gaming PC Ryzen 7 8700F RX 7900XT 32GB DDR5 1TB PCIe NVMe SSD",
+"details": {},
+"expected": {
+"verdict": "meets",
+"gpu": "RX 7900 XT"
+}
+},
+{
+"kind": "prebuilt",
+"category": "prebuilt",
+"title": "Gaming PC Ryzen 7 9700X RX 9070 16GB 32GB DDR5 1TB Gen4 x4",
+"details": {},
+"expected": {
+"verdict": "meets",
+"ram_gb": 32,
+"storage_tb": 1.0
+}
+},
+{
+"kind": "option",
+"category": "prebuilt",
+"title": "GAMING DESKTOP PC RYZEN 7-9700X 12 CORE 1TB SSD 32GB RTX 5070 Ti 16 GB WIN 11 || option: USE YOUR OWN",
+"details": {
+"localizedAspects": [
+{
+"name": "CHOOSE YOUR GPU",
+"value": "USE YOUR OWN"
+},
+{
+"name": "GPU",
+"value": "NVIDIA GeForce RTX 5070 Ti"
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+}
+],
+"description": ""
+},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "option",
+"category": "prebuilt",
+"title": "GAMING DESKTOP PC RYZEN 7-9700X 12 CORE 1TB SSD 32GB RTX 5070 Ti 16 GB WIN 11 || option: WITHOUT CARD",
+"details": {
+"localizedAspects": [
+{
+"name": "CHOOSE YOUR GPU",
+"value": "WITHOUT CARD"
+},
+{
+"name": "GPU",
+"value": "NVIDIA GeForce RTX 5070 Ti"
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+}
+],
+"description": ""
+},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "option",
+"category": "prebuilt",
+"title": "GAMING DESKTOP PC RYZEN 7-9700X 12 CORE 1TB SSD 32GB RTX 5070 Ti 16 GB WIN 11 || option: Integrated Graphics",
+"details": {
+"localizedAspects": [
+{
+"name": "CHOOSE YOUR GPU",
+"value": "Integrated Graphics"
+},
+{
+"name": "GPU",
+"value": "NVIDIA GeForce RTX 5070 Ti"
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+}
+],
+"description": ""
+},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "option",
+"category": "prebuilt",
+"title": "GAMING DESKTOP PC RYZEN 7-9700X 12 CORE 1TB SSD 32GB RTX 5070 Ti 16 GB WIN 11 || option: NO GPU USE YOURS",
+"details": {
+"localizedAspects": [
+{
+"name": "CHOOSE YOUR GPU",
+"value": "NO GPU USE YOURS"
+},
+{
+"name": "GPU",
+"value": "NVIDIA GeForce RTX 5070 Ti"
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+}
+],
+"description": ""
+},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "option",
+"category": "prebuilt",
+"title": "GAMING DESKTOP PC RYZEN 7-9700X 12 CORE 1TB SSD 32GB RTX 5070 Ti 16 GB WIN 11 || option: Bring your own card",
+"details": {
+"localizedAspects": [
+{
+"name": "CHOOSE YOUR GPU",
+"value": "Bring your own card"
+},
+{
+"name": "GPU",
+"value": "NVIDIA GeForce RTX 5070 Ti"
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+}
+],
+"description": ""
+},
+"expected": {
+"gpu": null
+}
+},
+{
+"kind": "option",
+"category": "prebuilt",
+"title": "GAMING DESKTOP PC RYZEN 7-9700X 12 CORE 1TB SSD 32GB RTX 5070 Ti 16 GB WIN 11 || option: RTX 5070 Ti 16 GB",
+"details": {
+"localizedAspects": [
+{
+"name": "CHOOSE YOUR GPU",
+"value": "RTX 5070 Ti 16 GB"
+},
+{
+"name": "GPU",
+"value": "NVIDIA GeForce RTX 5070 Ti"
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+}
+],
+"description": ""
+},
+"expected": {
+"gpu": "RTX 5070 Ti"
+}
+},
+{
+"kind": "option",
+"category": "prebuilt",
+"title": "GAMING DESKTOP PC RYZEN 7-9700X 12 CORE 1TB SSD 32GB RTX 5070 Ti 16 GB WIN 11 || option: RTX 4060 8 GB",
+"details": {
+"localizedAspects": [
+{
+"name": "CHOOSE YOUR GPU",
+"value": "RTX 4060 8 GB"
+},
+{
+"name": "GPU",
+"value": "NVIDIA GeForce RTX 5070 Ti"
+},
+{
+"name": "RAM Size",
+"value": "32 GB"
+}
+],
+"description": ""
+},
+"expected": {
+"gpu": "RTX 4060"
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Works great. No issues, not for parts.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "No crashes, artifacts, or coil whine.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "This card has never been used for mining.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Was not used for crypto mining.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Never mined on, gaming use only.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Tested with Furmark, zero artifacts.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Fully tested and working. Free shipping.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Please see our store for parts and accessories.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "If not working as described, we will make it right.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Ships next day. Returns accepted. If it arrives not working, message us.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Card has no visual artifacts and no coil whine.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Box is slightly damaged from storage, card is perfect.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Not sold as-is: 30 day warranty.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "You must read the return policy before buying. Card works great.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "We test for artifacting, and this card passed.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Adult owned, smoke free, no artifacts, no display issues.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "GPU has never seen a mining rig.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "No bent pins, no damage.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Chipset GeForce RTX 4080. Used for Mining No. UPC N/A.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Sold by a trusted shop. Original outer box is damaged, item is perfect.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Selling as-is, no returns.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "This card is for parts only, no returns.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Untested, sold with no warranty.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Card does not work.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Doesnt work.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "No video output on HDMI.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "HDMI port is dead.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Crashes under load.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Overheats and shuts down.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "One fan rattles and does not spin.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Needs repair.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "PCB is cracked.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Not tested.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Shows an artifact line on screen.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Will not boot.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Water damaged.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Won't turn on.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "No power.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Defective, sold for repair",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "BIOS locked.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "This is an engineering sample.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Card is broken. No refund.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Used in a mining rig for 2 years.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "This card was mined on 24/7.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Ex miner card.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "I mined with this card for a year.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Card artifacts in games. Shipping is free.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "For parts or not working\nFree shipping",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Random black screens.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "Fan is faulty.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 16GB",
+"details": {
+"description": "It is not functional.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 Ready to ship",
+"details": {},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 already tested",
+"details": {},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "Samsung 990 PRO 2TB 7450MB/s Read PCIe 4.0 NVMe",
+"details": {},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "MSI RTX 4080 new, box damaged",
+"details": {},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 not mining card",
+"details": {},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 no artifacts no issues",
+"details": {},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 MUST READ",
+"details": {},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 no box untested",
+"details": {},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 no returns as is",
+"details": {},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 no accessories for parts",
+"details": {},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 DOES NOT WORK",
+"details": {},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 needs fan",
+"details": {},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 missing heatsink",
+"details": {},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "B650 board missing IO shield",
+"details": {},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080 salvage",
+"details": {},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "cooler",
+"title": "AIO 240mm cooler AM5",
+"details": {
+"description": "No mounting hardware included.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "cpu",
+"title": "Ryzen 7 7800X3D",
+"details": {
+"description": "Engineering sample, locked multiplier.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080",
+"details": {
+"description": "No display, keyboard or mouse included. PC works perfectly.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080",
+"details": {
+"description": "1TB NVMe SSD, no hard drive installed.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "filter",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080",
+"details": {
+"description": "GPU has been removed, needs graphics card.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080",
+"details": {
+"description": "Does not come with a graphics card.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "prebuilt",
+"title": "Gaming PC RTX 4080",
+"details": {
+"description": "Graphics card sold separately.",
+"conditionDescription": ""
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080",
+"details": {
+"description": "",
+"conditionDescription": "Fan makes grinding noise"
+},
+"expected": {
+"reject": true
+}
+},
+{
+"kind": "filter",
+"category": "gpu",
+"title": "RTX 4080",
+"details": {
+"description": "",
+"conditionDescription": "Minor scratches on the backplate, no damage"
+},
+"expected": {
+"reject": false
+}
+},
+{
+"kind": "guess_category",
+"category": "gpu",
+"title": "RX 7800 XT",
+"details": {},
+"expected": "gpu"
+},
+{
+"kind": "guess_category",
+"category": "gpu",
+"title": "RTX 4060",
+"details": {},
+"expected": "gpu"
+},
+{
+"kind": "guess_category",
+"category": "gpu",
+"title": "RTX 4060 8GB GDDR6",
+"details": {},
+"expected": "gpu"
+},
+{
+"kind": "guess_category",
+"category": "gpu",
+"title": "5070 Ti",
+"details": {},
+"expected": "gpu"
+},
+{
+"kind": "guess_category",
+"category": "gpu",
+"title": "7900 XTX",
+"details": {},
+"expected": "gpu"
+},
+{
+"kind": "guess_category",
+"category": "gpu",
+"title": "4080 super",
+"details": {},
+"expected": "gpu"
+},
+{
+"kind": "guess_category",
+"category": "gpu",
+"title": "Radeon 9070 XT",
+"details": {},
+"expected": "gpu"
+},
+{
+"kind": "guess_category",
+"category": "gpu",
+"title": "Arc B580",
+"details": {},
+"expected": "gpu"
+},
+{
+"kind": "guess_category",
+"category": "cpu",
+"title": "Ryzen 5 7600",
+"details": {},
+"expected": "cpu"
+},
+{
+"kind": "guess_category",
+"category": "cpu",
+"title": "7800X3D",
+"details": {},
+"expected": "cpu"
+},
+{
+"kind": "guess_category",
+"category": "cpu",
+"title": "Ryzen 5 7500F",
+"details": {},
+"expected": "cpu"
+},
+{
+"kind": "guess_category",
+"category": "cpu",
+"title": "i5-13400F",
+"details": {},
+"expected": "cpu"
+},
+{
+"kind": "guess_category",
+"category": "cpu",
+"title": "Core Ultra 7 265K",
+"details": {},
+"expected": "cpu"
+},
+{
+"kind": "guess_category",
+"category": "motherboard",
+"title": "B650 motherboard",
+"details": {},
+"expected": "motherboard"
+},
+{
+"kind": "guess_category",
+"category": "motherboard",
+"title": "B650M AORUS ELITE",
+"details": {},
+"expected": "motherboard"
+},
+{
+"kind": "guess_category",
+"category": "motherboard",
+"title": "Z890 ATX",
+"details": {},
+"expected": "motherboard"
+},
+{
+"kind": "guess_category",
+"category": "motherboard",
+"title": "A620M",
+"details": {},
+"expected": "motherboard"
+},
+{
+"kind": "guess_category",
+"category": "ram",
+"title": "DDR5 32GB 2x16GB",
+"details": {},
+"expected": "ram"
+},
+{
+"kind": "guess_category",
+"category": "ram",
+"title": "Trident Z5 32GB",
+"details": {},
+"expected": "ram"
+},
+{
+"kind": "guess_category",
+"category": "ram",
+"title": "Corsair Vengeance 32GB",
+"details": {},
+"expected": "ram"
+},
+{
+"kind": "guess_category",
+"category": "ssd",
+"title": "2TB NVMe",
+"details": {},
+"expected": "ssd"
+},
+{
+"kind": "guess_category",
+"category": "ssd",
+"title": "Samsung 990 Pro 2TB",
+"details": {},
+"expected": "ssd"
+},
+{
+"kind": "guess_category",
+"category": "ssd",
+"title": "WD SN850X",
+"details": {},
+"expected": "ssd"
+},
+{
+"kind": "guess_category",
+"category": "psu",
+"title": "850W power supply",
+"details": {},
+"expected": "psu"
+},
+{
+"kind": "guess_category",
+"category": "psu",
+"title": "Corsair RM850x",
+"details": {},
+"expected": "psu"
+},
+{
+"kind": "guess_category",
+"category": "psu",
+"title": "1000W gold",
+"details": {},
+"expected": "psu"
+},
+{
+"kind": "guess_category",
+"category": "case",
+"title": "ATX case",
+"details": {},
+"expected": "case"
+},
+{
+"kind": "guess_category",
+"category": "case",
+"title": "Cooler Master MasterBox case",
+"details": {},
+"expected": "case"
+},
+{
+"kind": "guess_category",
+"category": "case",
+"title": "Corsair FRAME 4000D",
+"details": {},
+"expected": "case"
+},
+{
+"kind": "guess_category",
+"category": "case",
+"title": "NZXT H5 Flow",
+"details": {},
+"expected": "case"
+},
+{
+"kind": "guess_category",
+"category": "case",
+"title": "aluminum frame ATX case",
+"details": {},
+"expected": "case"
+},
+{
+"kind": "guess_category",
+"category": "cooler",
+"title": "AM5 CPU cooler",
+"details": {},
+"expected": "cooler"
+},
+{
+"kind": "guess_category",
+"category": "cooler",
+"title": "360mm AIO",
+"details": {},
+"expected": "cooler"
+},
+{
+"kind": "guess_category",
+"category": "cooler",
+"title": "Peerless Assassin 120",
+"details": {},
+"expected": "cooler"
+},
+{
+"kind": "guess_category",
+"category": "psu",
+"title": "Cooler Master V850 power supply",
+"details": {},
+"expected": "psu"
+}
+]

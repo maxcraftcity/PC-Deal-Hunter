@@ -1,0 +1,26 @@
+# Keys and personal data: never commit these
+.env
+*.env
+env
+cache/
+data/
+!tests/data/
+reports/
+review/
+*.sqlite
+*.log
+launchd/*.local.plist
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Builds (anyone can rebuild them with ./build_app.sh)
+build/
+build.noindex/
+dist/
+
+# macOS
+.DS_Store

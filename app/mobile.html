@@ -1,0 +1,597 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Deal Hunter">
+<meta name="theme-color" content="#0B0C0E"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no"><meta name="referrer" content="no-referrer">
+<title>PC Deal Hunter</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/1320x2868.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/1260x2736.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/1206x2622.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/1290x2796.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/1179x2556.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/1284x2778.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/1170x2532.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/1125x2436.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/1242x2688.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/launch/828x1792.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/launch/750x1334.png">
+<style>
+/* PC Deal Hunter on the iPhone. The Phase 3 tokens (graphite and steel, one orange accent), laid out like an iOS app:
+   a tab bar, large titles, screens that slide in, bottom sheets, swipe actions and pull to refresh. Type follows the iPhone's
+   text size (Dynamic Type), so sizes are in rem. */
+:root{color-scheme:dark;--bg:#0B0C0E;--surface:#121418;--raised:#181B20;--line:#262A31;--edge:#3A3F47;--ink:#E7E9EC;--mut:#9BA1AB;--acc:#FF6B1A;--on-acc:#0B0C0E;
+ --ok:#3DDC97;--warn:#F5B841;--bad:#FF5C5C;--steel:#8A909A;--radius:10px;--ease:cubic-bezier(.32,.72,0,1);--dur:300ms;--bar:44px;--tab:49px;
+ --top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom);--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);
+ --mono:ui-monospace,"SF Mono",Menlo,monospace;--glass:rgba(18,20,24,.86)}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html{font:-apple-system-body;height:100%;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+ line-height:1.35;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;-webkit-touch-callout:none}
+p{margin:0}ul{margin:0;padding:0;list-style:none}h1,h2,h3{margin:0}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;cursor:pointer;touch-action:manipulation}
+.mut{color:var(--mut)}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.acc{color:var(--acc)}
+.num,.amt,.big{font-family:var(--mono);font-variant-numeric:tabular-nums}.amt{font-weight:600;letter-spacing:-.01em}.sel{-webkit-user-select:text;user-select:text}
+svg.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+/* panes (one per tab) and pushed screens each scroll on their own; the page itself never moves */
+.pane,.screen{position:fixed;left:0;right:0;top:0;bottom:calc(var(--tab) + var(--bot));overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;
+ background:var(--bg);transition:transform var(--dur) var(--ease)}
+.screen{z-index:5;transform:translateX(100%);box-shadow:-10px 0 30px #0009}.screen.in{transform:none}.under{transform:translateX(-28%)}.drag,.drag .front{transition:none!important}
+.inner{position:relative;padding:0 calc(16px + var(--sr)) 28px calc(16px + var(--sl));transition:transform var(--dur) var(--ease)}.screen .inner{padding-top:12px}#filt{min-height:44px;padding:0 13px}
+/* the bar: the small title shows once the large one has scrolled under it */
+.bar{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:6px;align-items:center;min-height:calc(var(--bar) + var(--top));
+ padding:var(--top) calc(6px + var(--sr)) 0 calc(6px + var(--sl));border-bottom:.5px solid transparent;transition:background-color .2s,border-color .2s}
+.bar>div:first-child{min-width:0;overflow:hidden}.bar>div:last-child{justify-self:end;display:flex}
+.bar .t{font-weight:600;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50vw;text-align:center}
+.bar.show{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom-color:var(--line)}.bar.show .t,.screen .bar .t{opacity:1}
+.navb{display:inline-flex;align-items:center;gap:2px;min-width:44px;max-width:100%;min-height:44px;padding:0 6px;color:var(--acc);font-size:1rem;white-space:nowrap}.navb span{overflow:hidden;text-overflow:ellipsis;min-width:0}.navb svg.i{width:1.45em;height:1.45em}.navb:active{opacity:.5}
+h1.large{font-size:2.05rem;line-height:1.15;font-weight:700;letter-spacing:.005em;margin:2px 0 6px}
+.sub{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+/* buttons and fields: every tap target is at least 44 pt */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;min-width:44px;padding:0 18px;border-radius:12px;background:var(--raised);
+ border:1px solid var(--line);color:var(--ink);font-weight:600;text-align:center}.btn.go{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.wide{display:flex;width:100%;margin-top:10px}.btn.bad{color:var(--bad)}.btn:active{opacity:.7}.btn:disabled{opacity:.45}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;background:var(--raised);border:1px solid var(--line);font-size:.9rem;font-weight:500}
+input,select{font:inherit;font-size:max(16px,1rem);color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%;
+ -webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text}input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;
+ background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+label.f{display:block;margin:16px 0 6px;font-weight:600}.money{position:relative}.money input{padding-left:26px}.money::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.seg{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--raised)}.seg button{flex:1;min-height:44px;border-radius:8px;font-weight:600;font-size:.92rem;color:var(--mut)}
+.seg button[aria-pressed=true]{background:#2B2F36;color:var(--ink);box-shadow:0 1px 4px #0007}
+input.switch{width:51px;min-width:51px;height:31px;min-height:31px;padding:0;border:0;border-radius:16px;background:#39393D;position:relative;transition:background-color .2s;flex:none}
+input.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0006;transition:transform .25s var(--ease)}
+input.switch:checked{background:var(--acc)}input.switch:checked::after{transform:translateX(20px)}
+/* grouped lists, like Settings */
+h2.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:1.2rem;font-weight:700;margin:28px 2px 8px}h2.sec small{font-size:.85rem;font-weight:400;color:var(--mut)}
+h2.sec button{min-height:44px;margin:-12px 0;color:var(--acc);font-size:.95rem;font-weight:400}
+.group{background:var(--surface);border-radius:var(--radius);overflow:hidden}.group>li+li{border-top:.5px solid var(--line)}
+.row{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:11px 14px;background:var(--surface);color:var(--ink)}
+.row.tap{cursor:pointer}.row.tap:active,.row.pressed{background:var(--raised)}.row .main{flex:1;min-width:0}.row .side{flex:none;max-width:46%;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.row b{font-weight:600}.row small,.foot{display:block;font-size:.8rem;color:var(--mut);margin-top:2px}.row small.warn{color:var(--warn)}.row small.ok{color:var(--ok)}.row small.bad{color:var(--bad)}
+.row .k{color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:1px}.chev{color:var(--edge);display:flex}.chev svg.i{width:.95em;height:.95em;stroke-width:2.4}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv{display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center;padding:10px 14px}.kv span:last-child{text-align:right}.kv span:last-child small{display:block;font-size:.8rem;margin-top:1px}
+.foot{margin:8px 4px 0;line-height:1.4}
+/* swipe a row left: Save, or Remove */
+li.sw{position:relative;overflow:hidden;touch-action:pan-y;background:var(--acc)}li.sw.del{background:var(--bad)}
+li.sw .front{position:relative;z-index:1;transition:transform .28s var(--ease)}li.sw.open .front{transform:translateX(-92px)}
+li.sw .acts{position:absolute;top:0;right:0;bottom:0;display:flex}li.sw .acts button{width:92px;font-weight:600;color:var(--on-acc)}li.sw.del .acts button{color:#fff}
+.savebtn.saved{color:var(--acc)}.savebtn.saved svg.i{fill:currentColor}.sv{display:none;color:var(--acc)}li.saved .sv{display:inline-flex}.sv svg.i{fill:currentColor;width:.9em;height:.9em}
+/* cards and blocks */
+.hero{background:var(--surface);border-radius:14px;padding:16px;margin-top:10px}.hero h2{font-size:1.35rem;line-height:1.2;font-weight:700;margin:2px 0 8px}
+.kick{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.big{font-size:2rem;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.hero ul{margin-top:12px;padding-top:10px;border-top:.5px solid var(--line);display:grid;gap:6px}.hero li{position:relative;padding-left:14px;font-size:.92rem}
+.hero li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--mut)}
+.msg{background:var(--surface);border-left:3px solid var(--steel);border-radius:var(--radius);padding:12px 14px;margin-top:10px}.msg.err{border-left-color:var(--bad)}.msg b{display:block;margin-bottom:2px}
+.msg .btn{min-height:44px;margin-top:10px}.empty{text-align:center;padding:30px 18px}.empty h2{font-size:1.15rem;margin-bottom:6px}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 7px;border-radius:5px;background:var(--acc);color:var(--on-acc);vertical-align:.1em;margin-left:6px}
+.spd{display:inline-block;width:54px;height:6px;border-radius:3px;background:var(--raised);overflow:hidden;vertical-align:middle;margin-right:6px}.spd i{display:block;height:100%;background:var(--steel)}.pick .spd i{background:var(--acc)}
+.hb{display:inline-block;margin-top:4px;padding:1px 6px;border-radius:5px;font-size:.72rem;font-weight:600;color:var(--ok);background:#3DDC9714;border:1px solid #3DDC9740;white-space:nowrap}
+svg.spark{display:block;width:80px;height:20px;margin-top:5px;overflow:visible}svg.spark.big{width:100%;height:72px;margin:6px 0}
+svg.spark polyline{fill:none;stroke:var(--mut);stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}svg.spark circle{fill:var(--acc)}
+.dtitle{font-size:1.25rem;line-height:1.25;font-weight:700;margin:4px 0 10px}.pricebox{margin:4px 0 14px}.acts2{display:grid;gap:10px;margin:18px 0 6px}.acts2 .btn{margin:0}
+.histbox{background:var(--surface);border-radius:var(--radius);padding:12px 14px;margin:0 0 14px}
+/* the search progress bar sits under the large title, with Cancel */
+.prog{position:sticky;top:calc(var(--bar) + var(--top));z-index:3;display:flex;align-items:center;gap:12px;margin:0 calc(-16px - var(--sr)) 0 calc(-16px - var(--sl));
+ padding:8px calc(16px + var(--sr)) 10px calc(16px + var(--sl));background:var(--bg);border-bottom:.5px solid var(--line)}.prog>div{flex:1;min-width:0}
+.prog .t{font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}.prog .btn{min-height:44px;padding:0 14px}
+progress{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;border:0;border-radius:2px;overflow:hidden;background:var(--raised)}
+progress::-webkit-progress-bar{background:var(--raised)}progress::-webkit-progress-value{background:var(--acc)}progress:indeterminate{background:linear-gradient(90deg,var(--raised) 30%,var(--acc) 50%,var(--raised) 70%) 0/300% 100%;animation:scan 1.4s linear infinite}
+@keyframes scan{from{background-position:100%}to{background-position:-50%}}
+/* pull to refresh */
+.ptr{position:absolute;left:50%;top:-40px;width:26px;height:26px;margin-left:-13px;border-radius:50%;border:2.5px solid var(--edge);border-top-color:var(--ink);opacity:0}.ptr.spin{opacity:1;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* the tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;height:calc(var(--tab) + var(--bot));padding:0 var(--sr) var(--bot) var(--sl);background:var(--glass);
+ -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line)}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;color:#8A8F98;font-size:10px;font-weight:500;letter-spacing:.01em}
+.tabbar svg.i{width:27px;height:27px;stroke-width:1.6}.tabbar button[aria-current]{color:var(--acc)}
+/* bottom sheets */
+.backdrop{position:fixed;inset:0;z-index:20;background:#000;opacity:0;transition:opacity var(--dur) var(--ease)}.backdrop.in{opacity:.5}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;display:flex;flex-direction:column;max-height:calc(100% - var(--top) - 20px);background:var(--surface);border-radius:14px 14px 0 0;
+ padding:0 var(--sr) var(--bot) var(--sl);transform:translateY(105%);transition:transform var(--dur) var(--ease)}.sheet.in{transform:none}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--edge);margin:6px auto 0;flex:none}.sheet .head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px;padding:0 6px;flex:none}
+.sheet .head>div:last-child{justify-self:end}.sheet .head .t{font-weight:600}.sheet .body{overflow-y:auto;overscroll-behavior:contain;padding:0 16px 18px}
+.sheet .group{background:var(--raised)}.sheet .row{background:var(--raised)}.help{padding:12px 0;border-top:.5px solid var(--line)}.help:first-child{border-top:0}.help b{display:block;margin-bottom:3px}
+.check{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 0;border-top:.5px solid var(--line)}.check>span{flex:1;min-width:0}.check.done>span{color:var(--mut);text-decoration:line-through}
+.ckl{display:grid;place-items:center;width:44px;height:44px;margin-left:-11px;flex:none}.check input{width:22px;min-width:22px;height:22px;min-height:22px;padding:0;border-radius:50%}.check input:checked{background:var(--acc);border-color:var(--acc)}.check .btn{min-height:44px;padding:0 14px}
+/* the banner when the Mac can't be reached, the toast, the Home Screen tip and pairing */
+.away{display:flex;align-items:center;gap:10px;margin:8px 0 2px;padding:10px 12px;border-radius:var(--radius);background:#F5B84114;border:1px solid #F5B8413A;font-size:.9rem}
+.away>span{flex:1}.away button{min-height:44px;color:var(--warn);font-weight:600;padding:0 4px}
+#toast{position:fixed;left:50%;bottom:calc(var(--tab) + var(--bot) + 14px);z-index:30;max-width:calc(100% - 32px);transform:translate(-50%,10px);opacity:0;padding:11px 16px;border-radius:22px;
+ background:#2B2F36;color:var(--ink);font-size:.92rem;box-shadow:0 6px 24px #000a;transition:opacity .25s,transform .25s var(--ease);pointer-events:none}#toast.in{opacity:1;transform:translate(-50%,0)}
+.tip{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border-radius:var(--radius);padding:12px 6px 12px 14px;margin-top:10px}.tip>div{flex:1}.tip b{display:block}
+#pairing{position:fixed;inset:0;z-index:40;overflow-y:auto;background:var(--bg);padding:calc(var(--top) + 36px) calc(20px + var(--sr)) calc(var(--bot) + 24px) calc(20px + var(--sl))}
+#pairing img{width:76px;height:76px;border-radius:17px;display:block;margin-bottom:18px}#pairing h1{font-size:1.9rem;font-weight:700;margin-bottom:8px}
+#pairing input{font:600 1.3rem var(--mono);letter-spacing:.1em;text-transform:uppercase;min-height:54px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
+<div class="away" id="away" role="status" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.5v.01"/></svg><span id="awayText"></span><button type="button" id="awayWhy">Why?</button></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="pairing" hidden></div>
+<script>
+'use strict';
+/* ---------------------------------------------------------------- basics */
+const BUILD='{{BUILD}}',VERSION=(BUILD.match(/^\d+\.\d+\.\d+/)||[''])[0],PREVIEW=BUILD.includes('{{');   // the Mac fills in the build
+window.__errs=[];window.onerror=m=>{__errs.push(String(m))};addEventListener('unhandledrejection',e=>__errs.push(String(e.reason)));
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',REDUCE=matchMedia('(prefers-reduced-motion: reduce)');
+const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+/* strings always become text nodes: listing titles are never read as HTML */
+function el(t,c,...k){const e=document.createElement(t);if(c)e.className=c;for(const x of k)if(x!=null&&x!==false&&x!==''&&x!==0)e.append(x);return e}   // empty conditions add nothing
+const box=(id,t,c)=>{const e=el(t||'div',c||'');e.id=id;return e}
+function btn(text,fn,cls){const b=el('button',cls==null?'btn':cls,text);b.type='button';b.onclick=fn;return b}
+const ICONS={deals:'M3.5 12.3V4.5a1 1 0 0 1 1-1h7.8l8.2 8.2a1.2 1.2 0 0 1 0 1.7l-7.1 7.1a1.2 1.2 0 0 1-1.7 0zM8.2 8.2h.01',search:'M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.6 15.6l5 5',
+ watch:'M2.2 12S5.8 5 12 5s9.8 7 9.8 7-3.6 7-9.8 7-9.8-7-9.8-7zM12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z',store:'M5.2 8.2h13.6l-1.1 12.3H6.3zM8.8 8.2V6.8a3.2 3.2 0 0 1 6.4 0v1.4',
+ more:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM7.6 12h.01M12 12h.01M16.4 12h.01',back:'M15 4.8 7.8 12l7.2 7.2',chev:'M9 5.5l6.5 6.5L9 18.5',
+ star:'M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z',plus:'M12 5v14M5 12h14',filter:'M4 7h16M7 12h10M10 17h4',share:'M12 3.5v11M8 7.5l4-4 4 4M6 11v8.5h12V11',
+ out:'M14 4h6v6M20 4l-8.5 8.5M18 14v5.5H4.5V6H10',warn:'M12 3.5 2.5 20h19zM12 10v4.5M12 17.5v.01',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.8v.01'};
+function ico(n,cls){const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i'+(cls?' '+cls:''));s.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[n]);s.append(p);return s}
+const money=v=>'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),usd=v=>'$'+Math.round(v).toLocaleString('en-US'),cash=v=>Number.isInteger(+v)?usd(v):money(v);
+const many=(n,w,p)=>n+' '+(n===1?w:p||w+'s'),clock=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+function ago(iso){const d=new Date(iso);if(!iso||isNaN(d))return '';const h=(Date.now()-d)/36e5;return h<1/60?'just now':h<1?many(Math.floor(h*60),'minute')+' ago':h<48?many(Math.floor(h),'hour')+' ago':many(Math.floor(h/24),'day')+' ago'}
+const dayOf=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+function when(t){const d=new Date(t);if(isNaN(d))return '';return new Date().toDateString()===d.toDateString()?clock(d):d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+clock(d)}
+/* ---------------------------------------------------------------- talking to the Mac */
+class Offline extends Error{}class Unpaired extends Error{}
+const HEAD={'Content-Type':'application/json','X-DealHunter':'1'},LONG={store_deals:60000,recheck_saved:90000,export_text:20000};
+const soon=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
+async function post(path,body,ms){let r;try{r=await soon(fetch(path,{method:'POST',credentials:'same-origin',cache:'no-store',headers:HEAD,body:JSON.stringify(body)}),ms||15000)}catch(e){throw new Offline(String(e))}
+ if(r.status===502||r.status===503||r.status===504)throw new Offline('The Mac answered '+r.status);   // Tailscale answers for the Mac when the app's server isn't running
+ let j={};try{j=await r.json()}catch{}if(r.status===401)throw new Unpaired(j.error||'');if(!r.ok&&!j.error)j.error=`Your Mac answered with an error (${r.status}).`;return j}
+async function api(name,...args){try{const j=await post('/api/'+name,{args},LONG[name]);online();return j}catch(e){if(e instanceof Offline)goOffline();if(e instanceof Unpaired)unpaired(e.message);throw e}}
+function trouble(e){if(e instanceof Offline)toast('Your Mac isn’t reachable right now.');else if(!(e instanceof Unpaired))toast('Something went wrong.')}
+/* The last results of every tab stay on the iPhone (in the "dh-data" cache, which updates leave alone), for when the Mac can't be reached. */
+async function remember(key,data){try{const c=await caches.open('dh-data');await c.put('/__data/'+key,new Response(JSON.stringify({at:Date.now(),data}),{headers:{'Content-Type':'application/json'}}))}catch{}}
+async function recall(key){try{const c=await caches.open('dh-data'),r=await c.match('/__data/'+key);return r?await r.json():null}catch{return null}}
+async function forgetData(){try{await caches.delete('dh-data')}catch{}}
+/* ---------------------------------------------------------------- reading listings (the same rules as the Mac window) */
+const CAT={gpu:'Graphics card',cpu:'Processor',motherboard:'Motherboard',ram:'RAM',ssd:'Storage',psu:'Power supply',case:'Case',cooler:'CPU cooler'};
+const LCAT={gpu:'Graphics cards',cpu:'Processors',motherboard:'Motherboards',ram:'RAM',ssd:'Storage',psu:'Power supplies',case:'Cases',cooler:'CPU coolers',prebuilt:'Prebuilt PCs',sale:'Sales and roundups'};
+const SLOT={gpu:'Graphics card',cpu:'Processor',ram:'RAM',storage:'Storage',budget:'Over limit'};
+let ST=null,S={},HOSTS=['ebay.com'],tax=.06,incTax=true,lim=0;
+const withTax=v=>Math.round(v*(1+tax)*100)/100,tt=v=>incTax?withTax(v):v,WT=()=>incTax?'with tax':'before tax';
+function tidyCpu(s){return s.replace(/[.\s]+$/,'').replace(/^(amd|intel)\s+/i,'').replace(/^core\s+(?=i\d)/i,'').replace(/ryzen/i,'Ryzen').replace(/(Ryzen \d)-/,'$1 ').replace(/\bCORE\b/,'core').replace(/(\d{4,5})([a-z]\w*)$/i,(m,a,b)=>a+b.toUpperCase())}
+function specs(l){const p=(l.spec_text||'').split(' | '),q=x=>!x||x.includes('?')?'':x,n=p.length;
+ const s=l.specs&&l.specs.gpu!==undefined?l.specs:n<4?{}:{gpu:q(p[0]),cpu:q(p.slice(1,n-2).join(' ')),ram_gb:parseFloat(q(p[n-2]))||0,storage_tb:parseFloat(q(p[n-1]))||0},tb=s.storage_tb;
+ return{gpu:s.gpu||'',cpu:s.cpu?tidyCpu(s.cpu):'',ram:s.ram_gb?s.ram_gb+'GB':'',storage:tb?(tb<.95?Math.round(tb*1000)+'GB':+tb.toFixed(1)+'TB'):''}}
+const partName=l=>(l.spec_text||l.model_name||'').replace(/ CL\?/,'').replace(/ \?/,'').replace(/^(DDR\d) (\S+) (\(\S+\))(?: (\d+))?/,(m,d,g,k,s)=>`${g} ${d}${s?'-'+s:''} ${k}`);
+const RULES=[[/^.+ has (\d+)GB (?:VRAM|of memory) \((?:you )?want (\d+)GB\)/,'gpu',m=>`${m[1]}GB memory, want ${m[2]}GB`],[/below the 4K target or not in/,'gpu',()=>'Too slow for 4K, or unknown'],[/is (?:below|slower than) .* class/,'gpu',()=>'Slower than your target'],[/fast enough but older/,'gpu',()=>'Older generation'],[/^GPU not confirmed/,'gpu',()=>'Check the listing'],[/^title names several GPUs: (.+)/,'gpu',m=>'Title names '+m[1]],[/^title says (.+) but item specifics say (.+)/,'gpu',m=>`Title says ${m[1]}, details say ${m[2]}`],[/mini PC/,'gpu',()=>'May be a slower laptop chip'],
+ [/^old (?:CPU|processor)/,'cpu',()=>'Too old, slows the card'],[/^processor (?:not confirmed|model not stated)/,'cpu',()=>'Check the listing'],[/^listing names different processors: (.+)/,'cpu',m=>'Also says '+m[1]],[/RAM \(upgrade to (\d+)GB\)/,'ram',m=>`Want ${m[1]}GB`],[/^RAM not stated/,'ram',()=>'Check the listing'],[/^uses DDR4/,'ram',()=>'DDR4, older type'],[/^(RAM|Storage): title says (\S+), item specifics say (\S+);/,m=>m[1].toLowerCase(),m=>`Listed as ${m[2]} and ${m[3]}`],[/storage \(add a drive\)/,'storage',()=>'Add a drive'],[/^storage is a hard drive/,'storage',()=>'Slow hard drive, no SSD'],[/^storage not stated/,'storage',()=>'Check the listing'],[/^older Gen3 SSD/,'storage',()=>'Older, slower SSD'],[/^(\S+) SSD \+ (\S+) hard drive/,'storage',m=>`${m[1]} SSD, ${m[2]} hard drive`,1],[/^(\d+W) power supply/,'',m=>`${m[1]} power supply, smaller than the 850W used for parts builds`],[/over budget|at your budget/,'budget',()=>''],[/^choose this option/,'option',()=>'']];
+function flag(t){for(const[rx,s,f,soft]of RULES){const m=rx.exec(t);if(m)return{slot:typeof s==='function'?s(m):s,text:f(m),soft}}return{slot:'',text:t}}
+function flags(l){const o={};for(const r of(l.reasons||[]).concat(l.notes||[])){const f=flag(r);(o[f.slot]=o[f.slot]||[]).push(f)}return o}
+const problems=l=>{const p=new Set((l.reasons||[]).map(r=>flag(r).slot));p.delete('budget');p.delete('option');if(lim&&tt(l.total)>lim)p.add('budget');return[...p]};
+const note=n=>{const m=/^(.+): (.+) \(typical for this chipset\/size - verify on the listing\)\.$/.exec(n);return m?`Check that the motherboard listing shows ${m[2].replace('2+ M.2','two M.2 (SSD) slots')}`:n};
+const hasWin=l=>l.specs&&l.specs.windows!==undefined?l.specs.windows:/windows|win\s?1[01]/i.test(l.title);
+const used=l=>l.condition_id?l.condition_id!=='1000':!/^new$/i.test(l.condition||'');
+const refurb=l=>/refurb/i.test(l.condition||''),mix=b=>{const r=b.items.filter(refurb).length,u=b.items.filter(used).length-r,n=b.items.length-r-u;return r+u?[n&&n+' new',u&&u+' used',r&&r+' refurbished'].filter(Boolean).join(', '):'All new'};
+const cond=l=>(l.condition||'Not stated').replace(/^(.+) - Refurbished$/,(m,a)=>'Refurbished, '+a.toLowerCase());
+const seller=l=>{const n=Number(l.seller_feedback_count)||0;return l.seller_feedback_pct==null?'Seller rating unknown':`${l.seller_feedback_pct}% positive (${n.toLocaleString()})`};
+const an=g=>/^(R|8|A)/.test(g)?'an':'a';
+function groupRows(ls){const m=new Map();for(const l of ls){const k=(l.url||'').split('?')[0]+'|'+l.title;(m.get(k)||m.set(k,[]).get(k)).push(l)}return[...m.values()]}
+/* links open in Safari (an in-app sheet with Done, from the Home Screen), and only to eBay or the shops and deal sites the Mac allows */
+function safeUrl(u,ebay){try{const x=new URL(u),h=x.hostname.toLowerCase(),hs=ebay?['ebay.com']:HOSTS;return x.protocol==='https:'&&hs.some(d=>h===d||h.endsWith('.'+d))?x.href:''}catch{return ''}}
+function linkBtn(url,text,ebay,cls){const u=safeUrl(url,ebay);if(!u)return null;const a=el('a',cls==null?'btn wide go':cls,text,ico('out'));a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a}
+/* price history from earlier searches: drawn by hand, the lowest price each day, today's dot in orange */
+function spark(h,big){const W=big?320:80,H=big?72:20,day=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/864e5,end=day(h.today),span=Math.max(1,(h.window||30)-1);
+ const v=h.series.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v),pts=h.series.map(([d,p])=>[(2+(W-4)*Math.max(0,1-(end-day(d))/span)).toFixed(1),(hi>lo?3+(H-6)*(hi-p)/(hi-lo):H/2).toFixed(1)]);
+ const s=document.createElementNS(NS,'svg'),line=document.createElementNS(NS,'polyline');s.setAttribute('class','spark'+(big?' big':''));s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('preserveAspectRatio','none');s.setAttribute('role','img');
+ s.setAttribute('aria-label',`Lowest price each day: ${money(lo)} to ${money(hi)}, seen on ${many(h.days,'day')} in the last ${h.window||30}. Usual price: ${money(h.usual)}.`);line.setAttribute('points',pts.map(p=>p.join(',')).join(' '));s.append(line);
+ if(h.series[h.series.length-1][0]===h.today){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',pts[pts.length-1][0]);c.setAttribute('cy',pts[pts.length-1][1]);c.setAttribute('r',big?'4':'2.2');s.append(c)}return s}
+const hasHist=h=>h&&Array.isArray(h.series)&&h.series.length>=5&&h.today;
+function pastPrices(l){const h=l.history;if(!hasHist(h))return[];return[spark(h),h.badge&&el('span','hb',h.badge)]}
+function speed(f,pick){const i=el('i');i.style.width=Math.round(f*100)+'%';const s=el('span','spd'+(pick?' pick':''),i);s.setAttribute('aria-hidden','true');return s}
+/* ---------------------------------------------------------------- toast, sheets, pushed screens, gestures */
+function toast(t){const n=$('toast');n.textContent=t;n.hidden=false;clearTimeout(n._t);requestAnimationFrame(()=>n.classList.add('in'));n._t=setTimeout(()=>{n.classList.remove('in');setTimeout(()=>{n.hidden=true},300)},2600)}
+const later=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
+function gone(node,after){if(REDUCE.matches){after();return}let done=false;const end=()=>{if(!done){done=true;after()}};node.addEventListener('transitionend',end,{once:true});setTimeout(end,450)}
+/* a bottom sheet with a grabber: drag it down, tap outside, or press its button to close */
+function sheet(title,fill,done){const bd=el('div','backdrop'),s=el('div','sheet'),body=el('div','body');let open=true;
+ const close=()=>{if(!open)return;open=false;s.classList.remove('in');bd.classList.remove('in');gone(s,()=>{s.remove();bd.remove()})};
+ s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label',title);
+ const head=el('div','head',el('div'),el('div','t',title),el('div','',btn(done||'Done',close,'navb')));s.append(el('div','grab'),head,body);bd.onclick=close;document.body.append(bd,s);fill(body,close);
+ let y0=0,dy=0,on=false;[s.firstChild,head].forEach(a=>a.addEventListener('touchstart',e=>{on=true;y0=e.touches[0].clientY;dy=0;s.classList.add('drag')},{passive:true}));
+ s.addEventListener('touchmove',e=>{if(!on)return;dy=Math.max(0,e.touches[0].clientY-y0);s.style.transform=`translateY(${dy}px)`},{passive:true});
+ const up=()=>{if(!on)return;on=false;s.classList.remove('drag');s.style.transform='';if(dy>90)close()};s.addEventListener('touchend',up,{passive:true});s.addEventListener('touchcancel',up,{passive:true});
+ const vv=window.visualViewport,lift=()=>{if(!s.isConnected){vv.removeEventListener('resize',lift);vv.removeEventListener('scroll',lift);return}s.style.bottom=Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px'};   // stay above the keyboard
+ if(vv){vv.addEventListener('resize',lift);vv.addEventListener('scroll',lift)}later(()=>{s.classList.add('in');bd.classList.add('in')});return close}
+/* tabs and the screens pushed on top of them */
+const TABS=[['deals','Deals'],['search','Search'],['watch','Watchlist'],['store','Store deals'],['more','More']],stack=[];let tab='deals';
+const top_=()=>stack.length?stack[stack.length-1]:$('p_'+tab);
+function push(title,fill){const back=btn('',()=>pop(),'navb'),prev=stack.length?stack[stack.length-1].dataset.title:TABS.find(t=>t[0]===tab)[1],right=el('div');
+ back.append(ico('back'),el('span','',prev.length>12?'Back':prev));back.setAttribute('aria-label','Back to '+prev);
+ const s=el('section','screen',el('div','bar show',el('div','',back),el('div','t',title),right)),inner=el('div','inner');s.dataset.title=title;s.append(inner);fill(inner,right);
+ const under=top_();document.body.append(s);stack.push(s);edgeSwipe(s,under);later(()=>{s.classList.add('in');under.classList.add('under')});return s}
+function pop(instant){const s=stack.pop();if(!s)return;top_().classList.remove('under');if(instant){s.remove();return}s.classList.remove('in');gone(s,()=>s.remove())}
+function popAll(){while(stack.length)pop(true)}
+/* swipe from the left edge to go back (from the Home Screen; Safari has its own swipe) */
+function edgeSwipe(s,under){if(!STANDALONE)return;let x0=0,y0=0,dx=0,t0=0,on=false,axis='';
+ s.addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length!==1||t.clientX>24)return;on=true;axis='';x0=t.clientX;y0=t.clientY;dx=0;t0=e.timeStamp},{passive:true});
+ s.addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0],mx=t.clientX-x0,my=t.clientY-y0;if(!axis){if(Math.abs(mx)<6&&Math.abs(my)<6)return;axis=Math.abs(mx)>Math.abs(my)?'x':'y';if(axis==='y'){on=false;return}s.classList.add('drag');under.classList.add('drag')}
+  dx=Math.max(0,mx);s.style.transform=`translateX(${dx}px)`;under.style.transform=`translateX(${-28+28*dx/innerWidth}%)`},{passive:true});
+ const end=e=>{if(!on)return;on=false;if(axis!=='x')return;s.classList.remove('drag');under.classList.remove('drag');s.style.transform='';under.style.transform='';const v=dx/Math.max(1,e.timeStamp-t0);if(dx>innerWidth*.35||v>.5)pop()};
+ s.addEventListener('touchend',end,{passive:true});s.addEventListener('touchcancel',end,{passive:true})}
+/* rows: tap to open, and (for listings and the Watchlist) swipe left for Save or Remove, like Mail */
+let openRow=null;
+function shut(li){if(li){li.classList.remove('open');if(openRow===li)openRow=null}}
+document.addEventListener('touchstart',e=>{if(openRow&&!openRow.contains(e.target))shut(openRow)},{passive:true});
+function row(main,side,onTap,act){const front=el('div','row'+(onTap?' tap':''),el('div','main',...[].concat(main)),side!=null&&el('div','side',...[].concat(side)),onTap&&el('span','chev',ico('chev')));
+ if(onTap){front.setAttribute('role','button');front.tabIndex=0;front.onkeydown=e=>{if(e.key==='Enter')onTap()}}
+ if(!act){const li=el('li','',front);if(onTap)front.onclick=onTap;return li}
+ const li=el('li','sw'+(act.del?' del':''),el('div','acts',btn(act.label,()=>{shut(li);act.fn(li)},'')),front);front.className+=' front';if(act.key)li.dataset.key=act.key;
+ front.onclick=()=>{if(li._moved){li._moved=false;return}if(li.classList.contains('open'))return shut(li);if(onTap)onTap()};
+ let x0=0,y0=0,dx=0,axis='',base=0;
+ li.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;dx=0;axis='';li._moved=false;base=li.classList.contains('open')?-92:0},{passive:true});
+ li.addEventListener('touchmove',e=>{const t=e.touches[0],mx=t.clientX-x0,my=t.clientY-y0;if(!axis){if(Math.abs(mx)<8&&Math.abs(my)<8)return;axis=Math.abs(mx)>Math.abs(my)?'x':'y';if(axis==='x')li.classList.add('drag')}
+  if(axis!=='x')return;li._moved=true;dx=Math.min(0,base+mx);front.style.transform=`translateX(${dx}px)`},{passive:true});
+ const end=()=>{if(axis!=='x')return;li.classList.remove('drag');front.style.transform='';if(dx<-li.offsetWidth*.6){shut(li);act.fn(li)}else if(dx<-46){if(openRow&&openRow!==li)shut(openRow);li.classList.add('open');openRow=li}else shut(li)};
+ li.addEventListener('touchend',end,{passive:true});li.addEventListener('touchcancel',end,{passive:true});return li}
+const group=(...rows)=>el('ul','group',...rows),sec=(t,small)=>el('h2','sec',t,small!=null&&small!==''&&(typeof small==='string'||typeof small==='number'?el('small','',String(small)):small));
+const kv=(k,v,cls)=>el('li','kv',el('span','mut',k),el('span',cls||'',v||'Not stated'));
+/* pull to refresh */
+function pullToRefresh(pane,refresh){const inner=pane.querySelector('.inner'),spin=el('div','ptr');inner.prepend(spin);let y0=0,dy=0,on=false,busyR=false;
+ pane.addEventListener('touchstart',e=>{if(busyR||pane.scrollTop>0||stack.length)return;on=true;y0=e.touches[0].clientY;dy=0},{passive:true});
+ pane.addEventListener('touchmove',e=>{if(!on)return;dy=e.touches[0].clientY-y0;if(dy<=0||pane.scrollTop>0){inner.style.transform='';spin.style.opacity='';return}inner.classList.add('drag');const d=Math.min(110,dy*.45);
+  inner.style.transform=`translateY(${d}px)`;spin.style.opacity=Math.min(1,d/64);spin.style.transform=`rotate(${d*4}deg)`},{passive:true});
+ const end=async()=>{if(!on)return;on=false;inner.classList.remove('drag');spin.style.transform='';if(dy*.45<64){inner.style.transform='';spin.style.opacity='';return}
+  busyR=true;inner.style.transform='translateY(52px)';spin.classList.add('spin');try{await refresh()}catch{}finally{busyR=false;spin.classList.remove('spin');spin.style.opacity='';inner.style.transform=''}};
+ pane.addEventListener('touchend',end,{passive:true});pane.addEventListener('touchcancel',end,{passive:true})}
+/* the panes, one per tab, each with a large title that shrinks into its bar, a progress bar, and a place for the "not reachable" banner */
+function makePane(id,title,right){const bar=el('div','bar',el('div'),el('div','t',title),el('div','',right)),h1=el('h1','large',title),inner=el('div','inner',h1);
+ const prog=el('div','prog',el('div','',el('p','t',''),el('progress')),btn('Cancel',cancel,'btn'));prog.hidden=true;inner.append(prog,el('div','slot'));
+ const p=el('section','pane',bar,inner);p.id='p_'+id;p.hidden=id!==tab;p.setAttribute('aria-label',title);document.body.insertBefore(p,$('tabbar'));
+ p.addEventListener('scroll',()=>bar.classList.toggle('show',p.scrollTop>h1.offsetTop+h1.offsetHeight-8),{passive:true});return inner}
+function showTab(t){if(t===tab){if(stack.length)popAll();else $('p_'+t).scrollTo({top:0,behavior:REDUCE.matches?'auto':'smooth'});return}
+ popAll();$('p_'+tab).hidden=true;$('p_'+tab).classList.remove('under');tab=t;$('p_'+t).hidden=false;document.querySelectorAll('#tabbar button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ placeAway();if(t==='store'&&!DEALS)loadDeals(false);if(t==='watch'){loadWatch(true);seenAlerts()}if(t==='more')drawMore()}
+/* ---------------------------------------------------------------- not reachable */
+let offline=false;const fetched={deals:0,search:0,watch:0,store:0,more:0};
+function goOffline(){if(!offline){offline=true;placeAway()}}
+function online(){if(offline){offline=false;placeAway()}}
+function placeAway(){const a=$('away'),slot=$('p_'+tab)&&$('p_'+tab).querySelector('.slot');a.hidden=!offline;if(!offline)return;if(slot&&a.parentNode!==slot)slot.append(a);
+ const t=fetched[tab==='more'?'deals':tab];$('awayText').textContent='Your Mac isn’t reachable.'+(t&&tab!=='more'?` Showing results from ${when(t)}.`:'')}
+function helpSheet(){sheet('When your Mac isn’t reachable',o=>{[['Your Mac is asleep','A MacBook goes to sleep when its lid is closed. On the Mac, Settings › iPhone can keep it awake while it’s plugged in.'],
+ ['Tailscale is off on this iPhone','Open the Tailscale app and connect. Its On Demand setting keeps it connected for you.'],['The Mac is offline','It needs the internet, with Tailscale running on it.'],
+ ['Phone access is off','On the Mac, open PC Deal Hunter, then Settings › iPhone.']].forEach(([t,x])=>o.append(el('div','help',el('b','',t),el('p','mut',x))));
+ o.append(el('p','foot','Results you’ve already seen stay on this iPhone, so you can still look through them.'))})}
+/* ---------------------------------------------------------------- searches: one at a time, on the Mac */
+let busy=false,kindNow='';const PANE={compare:'deals',parts:'search',prebuilt:'search',watches:'watch'};
+function friendly(m){const raw=String(m);
+ if(/missing from \.env|^add your ebay keys/i.test(raw))return['Add your eBay keys on your Mac','Open PC Deal Hunter on the Mac, then Settings › eBay keys.'];
+ if(/didn.t accept the keys|sign-in failed/i.test(raw))return['eBay did not accept your keys','Check them on your Mac, in Settings › eBay keys.'];
+ if(/lookups are used up/i.test(raw))return['No eBay lookups left today',raw.replace(/^.*used up\. /,'')];
+ if(/limit was reached/i.test(raw))return['eBay’s search limit was reached','eBay allows a set number of lookups a day. Try again later.'];
+ if(/^can.t reach ebay|network error|timed? ?out/i.test(raw))return['Your Mac can’t reach eBay','Check the Mac’s internet connection, then try again.'];
+ if(/HTTP 429/.test(raw))return['eBay is limiting searches right now','Wait a while, then try again.'];
+ if(/HTTP 5\d\d/.test(raw))return['eBay had a problem','It is on eBay’s side. Try again in a minute.'];
+ if(/another search|automatic check is running|already running/i.test(raw))return['Another search is running','Your Mac does one search at a time. Try again in a minute.'];
+ return[raw,'']}
+function showError(kind,m){const o=$((PANE[kind]||'deals')+'Err');if(!o)return toast(String(m));o.replaceChildren();if(!m)return;const[t,x]=friendly(m);o.append(el('div','msg err',el('b','',t),x))}
+function showProg(kind,text,done,total){document.querySelectorAll('.prog').forEach(p=>{p.hidden=true});const p=$('p_'+PANE[kind]).querySelector('.prog');p.hidden=false;
+ const t=p.querySelector('.t'),bar=p.querySelector('progress'),c=p.querySelector('button');if(!c.disabled)t.textContent=(text||'').replace(/\.\.\.$/,'…');
+ if(total){bar.max=total;bar.value=done}else bar.removeAttribute('value');document.querySelectorAll('[data-run]').forEach(b=>{b.disabled=true})}
+function stopProg(){busy=false;document.querySelectorAll('.prog').forEach(p=>{p.hidden=true;p.querySelector('button').disabled=false});document.querySelectorAll('[data-run]').forEach(b=>{b.disabled=false})}
+async function run(kind,args){if(busy)return toast('A search is already running.');showError(kind,'');let r;try{r=await api('start',kind,args||{})}catch(e){return trouble(e)}
+ if(r.error)return showError(kind,r.error);busy=true;kindNow=kind;try{sessionStorage.setItem('dh_kind',kind)}catch{}showProg(kind,'Starting…');poll()}
+async function poll(){let j;try{j=await api('status')}catch(e){if(e instanceof Offline)return setTimeout(poll,4000);return stopProg()}
+ if(j.state==='running'){showProg(kindNow,j.text,j.done,j.total);return setTimeout(poll,1000)}
+ const was=kindNow;stopProg();try{sessionStorage.removeItem('dh_kind')}catch{}
+ if(j.state==='error')showError(was,j.error);else if(j.state==='cancelled')toast('Search cancelled.');else if(j.state==='done')finished(j)}
+function cancel(){const p=$('p_'+PANE[kindNow]).querySelector('.prog');p.querySelector('.t').textContent='Cancelling…';p.querySelector('button').disabled=true;api('cancel').catch(()=>{})}
+function finished(j){const k=j.kind,r=j.result;
+ if(k==='compare'){last=r;if(ST)ST.last=r;remember('state',ST);fetched.deals=Date.now();drawDeals();if(tab!=='deals')toast('The best deals are ready in Deals.')}
+ else if(k==='watches'){const n=(r.alerts||[]).length;WL=asWatchlist(r);remember('watch',WL);drawWatch(r.note);toast(n?`${many(n,'watch','watches')} reached your price.`:'Your watches have been checked.')}
+ else{SEARCH[k]=r;remember('search-'+k,r);fetched.search=Date.now();if(mode!==k)setMode(k);else drawSearch();if(tab!=='search')toast('Your search is done.')}}
+/* ---------------------------------------------------------------- saving listings (the star on the Mac; swipe left here) */
+let savedKeys=new Set();
+const keyOf=(kind,x)=>kind==='ebay'?'ebay:'+x.item_id:'lead:'+(x.key||x.url);
+function entryOf(kind,x){return kind==='ebay'?{kind,item_id:x.item_id,title:x.title,url:x.url,price:x.price,shipping:x.shipping,category:x.category,condition:x.condition,auction:!!x.auction,ends:x.ends||'',model_name:x.model_name||''}
+ :{kind,key:x.key||x.url,title:x.title,url:x.url,price:x.price,store:x.store,source:x.source,posted:x.posted,category:x.category}}
+const saveAct=(kind,x)=>{const k=keyOf(kind,x);return{key:k,label:savedKeys.has(k)?'Unsave':'Save',fn:()=>toggleSave(kind,x)}};
+function markSaved(){document.querySelectorAll('[data-key]').forEach(n=>{const on=savedKeys.has(n.dataset.key);n.classList.toggle('saved',on);const b=n.querySelector('.acts button');if(b)b.textContent=on?'Unsave':'Save';if(n.matches('button.savebtn'))n.lastChild.textContent=on?'Saved':'Save'})}
+async function toggleSave(kind,x){const k=keyOf(kind,x),on=savedKeys.has(k);let r;try{r=on?await api('unsave_item',k):await api('save_item',entryOf(kind,x))}catch(e){return trouble(e)}
+ if(r.error)return toast(r.error);on?savedKeys.delete(k):savedKeys.add(k);markSaved();WL=null;toast(on?'Removed from your Watchlist.':'Saved to your Watchlist.')}
+function saveBtn(kind,x){const b=btn('',()=>toggleSave(kind,x),'btn savebtn');b.dataset.key=keyOf(kind,x);b.append(ico('star'),el('span','',''));later(markSaved);return b}
+const star=()=>el('span','sv',ico('star'));
+/* ---------------------------------------------------------------- detail screens */
+function partRow(l,inBuild,extra){const h=l.history,side=[el('span','amt',money(l.total)),el('small','',l.auction?'Auction, bid so far':l.shipping?`with ${money(l.shipping)} ship`:'Free shipping'),...pastPrices(l)];
+ return row([inBuild&&el('span','k',CAT[l.category]||l.category),el('b','one',partName(l)||l.title),el('small','clamp',l.title),el('small','',cond(l),' · ',seller(l)),...(extra||[])],[star(),...side],()=>partDetail(l),saveAct('ebay',l))}
+function partDetail(l){push(partName(l)||CAT[l.category]||'Listing',o=>{const h=l.history;
+ o.append(el('p','kick',CAT[l.category]||''),el('h2','dtitle sel',l.title),el('div','pricebox',el('p','big',money(l.total)),el('p','mut',l.auction?'Auction, bid so far':l.shipping?`${money(l.price)} + ${money(l.shipping)} shipping`:'Free shipping')));
+ if(hasHist(h))o.append(el('div','histbox',h.badge&&el('span','hb',h.badge),spark(h,true),el('p','foot',`The lowest price each day for ${h.window||30} days. Lowest: ${money(h.low)}. Usual: ${money(h.usual)}.`)));
+ o.append(group(kv('Model',partName(l)),kv('Condition',cond(l)),kv('Seller',seller(l),(Number(l.seller_feedback_count)||0)<100?'warn':'')));
+ const w=(l.reasons||[]).concat(l.notes||[]);if(w.length)o.append(...w.map(t=>el('div','msg',el('span','warn',ico('warn')),' ',note(t))));
+ const a=el('div','acts2',linkBtn(l.url,'Open on eBay',true),saveBtn('ebay',l));if(CAT[l.category]&&!l.auction)a.append(btn('Watch for a lower price',()=>watchFrom(l)));o.append(a)})}
+function preRow(g,best){const l=g[0],s=specs(l),f=flags(l),T=Math.min(...g.map(x=>tt(x.total))),bad=problems(l).filter(k=>k!=='budget');
+ const warn=bad.length?el('small','warn','Problem with: '+bad.map(k=>SLOT[k].toLowerCase()).join(', ')):(f['']||[]).length?el('small','warn',f[''][0].text):null;
+ return row([el('b','clamp',[s.gpu||'Graphics card unclear',s.cpu].filter(Boolean).join(' · ')),el('small','',[s.ram,s.storage,cond(l)].filter(Boolean).join(' · ')),el('small','clamp',l.title),warn,best&&el('small','ok','Cheapest match')],
+  [star(),el('span','amt',money(T)),el('small','',(g.length>1?'from, ':'')+WT()),lim&&T>lim&&el('small','bad',`${usd(T-lim)} over`)],()=>preDetail(g),saveAct('ebay',l))}
+function preDetail(g){const l=g[0];push('Prebuilt PC',o=>{o.append(el('p','kick','Prebuilt PC'),el('h2','dtitle sel',l.title));
+ g.forEach((x,i)=>{const s=specs(x),f=flags(x),T=tt(x.total),fl=k=>(f[k]||[]).map(y=>y.text).filter(Boolean).join('. ');
+  if(g.length>1)o.append(sec(x.option?`Option: ${x.option}`:`Choice ${i+1}`));
+  o.append(el('div','pricebox',el('p','big',money(T)),el('p','mut',`${WT()} · `+(x.shipping?`${money(x.price)} + ${money(x.shipping)} shipping`:'free shipping')),lim&&el('p',T>lim?'bad':'ok',T>lim?`${usd(T-lim)} over your limit`:`${usd(lim-T)} under your limit`)));
+  const row2=(k,v,w)=>el('li','kv',el('span','mut',k),el('span',w?'warn':'',v||'Not stated',w?el('small','',w):''));
+  o.append(group(row2('Graphics card',s.gpu,fl('gpu')),row2('Processor',s.cpu,fl('cpu')),row2('RAM',s.ram,fl('ram')),row2('Storage',s.storage,fl('storage')),kv('Condition',cond(x)),kv('Windows',hasWin(x)?'Mentioned':'Not mentioned'),kv('Seller',seller(x))));
+  (f['']||[]).forEach(y=>o.append(el('div','msg',el('span','warn',ico('warn')),' ',y.text)))});
+ o.append(el('div','acts2',linkBtn(l.url,'Open on eBay',true),saveBtn('ebay',l)))})}
+/* ---------------------------------------------------------------- Deals: the Best deals comparison */
+let last=null;
+function contenders(c){const get=(b,k)=>(b.items.find(i=>i.category===k)||{}).model_name||'',ch=c.change||{};
+ const bs=b=>({gpu:get(b,'gpu').replace(/^(GeForce|Radeon) /,''),cpu:get(b,'cpu'),ram:get(b,'ram').replace(/^(DDR\d) (\d+GB).*/,'$2 $1'),storage:(/[\d.]+[TG]B/.exec(get(b,'ssd'))||[''])[0]});
+ const parts=(name,b,why)=>({k:'parts',name,total:b.total,b,s:bs(b),perf:b.perf,why}),pre=(name,l,why)=>({k:'pre',name,total:l.total,l,s:specs(l),perf:l.perf,why});
+ const out=(c.picks||[]).map(p=>p.build?parts(p.role,p.build,p.why):pre(p.role,p.listing,p.why)),q=(c.prebuilts||[]).find(l=>l.verdict==='meets');
+ if(q&&!out.some(x=>x.l))out.push(pre('Cheapest prebuilt',q,'The cheapest ready-made PC that meets your target.'));
+ if(c.cheapest&&!out.some(x=>x.b))out.push(parts(out.length?'Cheapest parts':'Closest',c.cheapest,out.length?'The cheapest set of parts that meets your target.':'The cheapest set of parts that meets every other need.'));
+ const cp=c.cheapest&&out.find(x=>x.b&&x.total===c.cheapest.total),cq=q&&out.find(x=>x.l&&x.l.item_id===q.item_id);if(cp)cp.d=ch.parts;if(cq)cq.d=ch.prebuilt;return out}
+function catches(x){const o=[],w=t=>o.push(['warn',t]),i=t=>o.push(['info',t]);
+ if(x.b){const sl=new Set(x.b.items.map(l=>l.seller)).size;x.b.notes.forEach(t=>/^Uses the cooler|doesn't mention Wi-Fi|M\.2 slot count/.test(t)?i(note(t)):w(note(t)));i(`You put it together: ${many(x.b.items.length,'part')} from ${many(sl,'seller')}. Windows is not included`)}
+ else{const f=flags(x.l),s={gpu:'Graphics card',cpu:'Processor',ram:'RAM',storage:'Storage'};for(const k in s)(f[k]||[]).forEach(({text:t,soft})=>t&&(soft?i:w)(`${s[k]}: ${t}`));(f['']||[]).forEach(y=>w(y.text));if(x.l.option)i(`Choose “${x.l.option}” on the listing`);if(used(x.l))w(`It is ${cond(x.l).toLowerCase()}`);if((x.l.seller_feedback_count||0)<100)w(`Seller has only ${many(x.l.seller_feedback_count||0,'rating')}`);if(!hasWin(x.l))i('Windows is not mentioned')}
+ return o}
+function openChoice(x){x.b?buildDetail(x):preDetail(groupRows(last.prebuilts||[]).find(g=>g.some(l=>l.item_id===x.l.item_id))||[x.l])}
+function verdict(c,xs,pick){const box=el('div','hero');
+ if(!pick){const n=(c.prebuilts||[]).filter(l=>l.verdict==='near').length;box.append(el('h2','','Nothing meets your target'),el('p','mut',n?`No complete parts build and no matching prebuilt turned up. ${many(n,'prebuilt')} came close; they are below.`:'No complete parts build and no matching prebuilt turned up. Try a higher limit or lower needs in Settings on your Mac.'));return box}
+ const T=tt(pick.total),over=T-lim,fits=(c.picks||[]).length>0;
+ box.append(el('p','kick',fits?'Top pick':'Closest'),el('h2','',!fits?`Nothing fits under ${usd(lim)} ${WT()}`:pick.l?`Buy ${an(pick.s.gpu)} ${pick.s.gpu} prebuilt`:`Build ${an(pick.s.gpu)} ${pick.s.gpu} PC yourself`),
+  el('p','big'+(fits?' acc':''),money(T)),el('p',over>0?'bad':'mut',`${WT()} · `+(over>0?`${usd(over)} over your limit`:`${usd(-over)} under your ${usd(lim)} limit`)));
+ const li=[],cheap=xs.find(x=>x.name==='Cheapest'),fast=xs.find(x=>x.name==='Fastest'),r=(a,b)=>Math.round((a.perf/b.perf-1)*100);
+ if(fits&&cheap&&cheap!==pick)li.push(`${usd(T-tt(cheap.total))} more than the cheapest choice (${cheap.s.gpu} ${cheap.l?'prebuilt':'parts'}) for a graphics card about ${r(pick,cheap)}% faster at 4K`);
+ else if(fits&&pick.name==='Best value')li.push('It is also the cheapest choice that meets your target');
+ for(const g of c.same_gpu||[])if(g.gpu===pick.s.gpu){const d=tt(g.parts)-tt(g.prebuilt);if(pick.l)li.push(d>0?`Building one with the same card costs ${usd(d)} more`:d<0?`Building one with the same card saves ${usd(-d)}`:'Building one with the same card costs the same');else li.push(d<0?`A prebuilt with the same card costs ${usd(-d)} more`:`A prebuilt with the same card costs ${usd(d)} less`)}
+ if(fast&&fast!==pick&&pick.perf&&r(fast,pick)>=3)li.push(`${usd(tt(fast.total)-T)} more gets ${an(fast.s.gpu)} ${fast.s.gpu} ${fast.l?'prebuilt':'build'}, about ${r(fast,pick)}% faster`);
+ li.push(pick.l?(used(pick.l)?'Arrives built':'New, and arrives built')+(hasWin(pick.l)?', with Windows':''):'Windows and your time putting it together are not in this price');
+ box.append(el('ul','',...li.map(t=>el('li','',t))),btn(pick.b?`See the ${pick.b.items.length} parts`:'See the listing',()=>openChoice(pick),'btn wide go'));return box}
+function choiceRow(x,pick,xs){const T=tt(x.total),mp=Math.max(...xs.map(y=>y.perf||0)),lo=Math.min(...xs.map(y=>y.perf||1e9)),sp=x.perf&&xs.every(y=>y.perf);
+ return row([el('b','',x.name,x===pick&&el('span','tag',T>lim?'Closest':'Top pick')),el('small','',`${x.s.gpu} · ${x.b?'parts':'prebuilt'}`),sp&&el('small','',speed(x.perf/mp,x===pick),`${(x.perf/lo).toFixed(2)}x 4K speed`)],
+  [el('span','amt'+(x===pick?' acc':''),money(T)),el('small',T>lim?'bad':'ok',T>lim?`${usd(T-lim)} over`:`${usd(lim-T)} under`),x.d&&el('small',x.d<0?'ok':'warn',`${x.d<0?'Down':'Up'} ${money(Math.abs(x.d))}`)],()=>openChoice(x))}
+function buildDetail(x){push(x.name,(o,right)=>{const b=x.b,T=tt(x.total);right.append(btn('',()=>exportSheet(x),'navb'));right.lastChild.append(ico('share'));right.lastChild.setAttribute('aria-label','Export');
+ o.append(el('p','kick','Parts you put together'),el('h2','dtitle',`${an(x.s.gpu)==='an'?'An':'A'} ${x.s.gpu} build`),el('div','pricebox',el('p','big acc',money(T)),el('p',T>lim?'bad':'mut',`${WT()} · `+(T>lim?`${usd(T-lim)} over your limit`:`${usd(lim-T)} under your limit`)),x.d&&el('p',x.d<0?'ok':'warn',`${x.d<0?'Down':'Up'} ${money(Math.abs(x.d))} since the last check`)));
+ o.append(sec('Parts','prices include shipping'),group(...b.items.map(l=>partRow(l,true))));
+ o.append(group(kv('Parts and shipping',money(b.total),'num'),kv(`Estimated tax (${+(tax*100).toFixed(2)}%)`,money(withTax(b.total)-b.total),'num'),kv('Total',money(withTax(b.total)),'num amt')));o.lastChild.style.marginTop='10px';
+ o.append(sec('What to know'),...catches(x).map(([k,t])=>el('div','msg',el('span',k==='info'?'mut':'warn',ico(k==='info'?'info':'warn')),' ',t)));
+ o.append(el('div','acts2',btn('Export',()=>exportSheet(x),'btn wide go')))})}
+function byCard(o,c){const rows=(c.builds||[]).slice();if(rows.length<2)return;const name=b=>b.gpu.replace(/^(GeForce|Radeon) /,''),pre={};
+ (c.prebuilts||[]).filter(l=>l.verdict==='meets').forEach(l=>{const g=specs(l).gpu;if(!(g in pre)||l.total<pre[g])pre[g]=l.total});
+ const top=Math.max(...rows.map(b=>b.perf)),lo=Math.min(...rows.map(b=>b.perf));rows.sort((a,b)=>a.total-b.total);
+ o.append(sec('Price by graphics card',WT()),group(...rows.map(b=>{const T=tt(b.total),p=pre[name(b)];return row([el('b','',name(b)),el('small','',speed(b.perf/top),`${(b.perf/lo).toFixed(2)}x 4K speed`)],
+  [el('span','amt',money(T)),el('small',T>lim?'bad':'ok',T>lim?`parts, ${usd(T-lim)} over`:'parts'),el('small','',p!=null?`prebuilt ${usd(tt(p))}`:'no prebuilt')])})),el('p','foot','The cheapest complete PC with each card.'))}
+function preList(o,ls,best,max){const gs=groupRows(ls),n=max||gs.length,g=group(...gs.slice(0,n).map((x,i)=>preRow(x,best&&!i)));o.append(g);
+ if(gs.length>n){const more=row(el('span','acc',`Show ${gs.length-n} more`),null,()=>{more.remove();gs.slice(n).forEach(x=>g.append(preRow(x)));markSaved()});g.append(more)}}
+function drawDeals(){const o=$('dealsOut'),top=$('dealsTop'),c=last,G=(c&&c.settings)||S;lim=Number(G.budget_usd)||0;incTax=G.include_tax!==false;o.replaceChildren();top.replaceChildren();
+ tip(top);
+ const go=btn(c?'Check again':'Find the best deals',()=>run('compare'),'btn wide'+(c?'':' go'));go.dataset.run='';go.disabled=busy;
+ if(!c){o.append(el('div','hero',el('h2','',`Find the cheapest 4K gaming PC under ${usd(lim||1800)}`),el('p','mut','One tap prices a full set of matching parts on eBay, finds prebuilt PCs that are just as good, and tells you which to buy, tax included.'),go,el('p','foot','Takes about a minute, on your Mac.')));return}
+ const d=new Date(String(c.when).replace(' at ',' '));top.append(el('p','sub',`Checked ${isNaN(d)?c.when:when(d)}. ${usd(lim)} ${WT()}, ${G.min_gpu_vram_gb}GB graphics card, ${G.ram_gb}GB RAM, ${G.storage_tb}TB.`));
+ if((c.errors||[]).length)o.append(el('div','msg err',el('b','',many(c.errors.length,'eBay search','eBay searches')+' failed, so some deals may be missing'),'Check again in a few minutes to fill the gaps.'));
+ if((c.missing||[]).length)o.append(el('div','msg',el('b','',c.cheapest?'Some parts had no good listings':'A parts build could not be finished'),'Nothing usable turned up for: '+c.missing.map(k=>k==='ram'?'RAM':(CAT[k]||k).toLowerCase()).join(', ')+'.'));
+ const xs=contenders(c),pick=xs[0];o.append(verdict(c,xs,pick));
+ if(xs.length)o.append(sec('Your choices'),group(...xs.map(x=>choiceRow(x,pick,xs))));
+ byCard(o,c);const pb=c.prebuilts||[],m=pb.filter(l=>l.verdict==='meets'),near=pb.filter(l=>l.verdict==='near'),un=pb.filter(l=>l.verdict==='unverified');
+ if(m.length){o.append(sec('Prebuilts that meet your target',m.length));preList(o,m,true,8)}
+ if(near.length){o.append(sec('Near misses',near.length));preList(o,near.sort((a,b)=>problems(a).length-problems(b).length||a.total-b.total),false,8);o.append(el('p','foot','Prebuilts with one or two problems.'))}
+ if(un.length){const g=group(row(el('span','',`Not enough information (${un.length})`),null,()=>push('Not enough information',p=>{p.append(el('p','sub','These listings leave out key details.'));preList(p,un);markSaved()})));g.style.marginTop='18px';o.append(g)}
+ o.append(go,el('p','foot','Uses about 300 of today’s eBay lookups, on your Mac.'));markSaved()}
+function tip(o){if(STANDALONE||store.get('dh_tip'))return;const t=el('div','tip',el('div','',el('b','','Add it to your Home Screen'),el('span','mut','Tap Share ',ico('share'),', then Add to Home Screen. It opens full screen, like an app.')));
+ t.append(btn('OK',()=>{store.set('dh_tip','1');t.remove()},'navb'));o.append(t)}
+/* ---------------------------------------------------------------- Search: parts and prebuilts */
+let mode='parts';const SEARCH={parts:null,prebuilt:null},FILT={category:'',auctions:false,preAuctions:false};
+const START={parts:['RX 7800 XT','Ryzen 5 7600','2TB NVMe SSD'],prebuilt:['gaming PC RX 9070','gaming PC RTX 4070 Ti Super','gaming PC RTX 4080']};
+const WHY={'different model':'A different model','not confidently this kind of part':'Could not confirm it is this part','seller below feedback rules':'Seller rating too low','bad-listing phrase':'Says damaged, for parts or incomplete','bad-listing phrase in description / sold':'Already sold, or the description mentions a fault','condition not allowed':'Condition you don’t accept','below target':'Too far below your target','pickup only / no shipping cost':'Local pickup only','no price':'No price shown','mining':'Used for mining'};
+function setMode(m){mode=m;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));$('kw').placeholder=m==='parts'?'A part, like RX 7800 XT':'A gaming PC, like RX 9070';
+ const r=SEARCH[m];$('kw').value=r?r.keyword:'';filterDot();drawSearch()}
+function filterDot(){const n=mode==='parts'?(FILT.category?1:0)+(FILT.auctions?1:0):FILT.preAuctions?1:0;$('filt').lastChild.textContent=n?` ${n}`:''}
+function filterSheet(){sheet('Filters',o=>{if(mode==='parts'){const s=el('select');s.id='fcat';s.append(new Option('Any kind of part',''),...Object.keys(CAT).map(k=>new Option(CAT[k],k)));s.value=FILT.category;s.onchange=()=>{FILT.category=s.value;filterDot()};
+  o.append(el('label','f','Kind of part'),s,el('p','foot','Leave it on Any and the Mac works it out from what you type.'))}
+ const sw=el('input','switch');sw.type='checkbox';sw.setAttribute('role','switch');sw.checked=mode==='parts'?FILT.auctions:FILT.preAuctions;sw.onchange=()=>{FILT[mode==='parts'?'auctions':'preAuctions']=sw.checked;filterDot()};
+ const lab=el('label','row',el('div','main','Include auctions'),sw);lab.style.background='var(--raised)';lab.style.borderRadius='10px';lab.style.marginTop='18px';o.append(lab,el('p','foot','Auctions show the bid so far, so the final price can be higher.'))})}
+function searchNow(kw){kw=(kw==null?$('kw').value:kw).trim();if(!kw){$('kw').focus();return}$('kw').value=kw;$('kw').blur();
+ run(mode,mode==='parts'?{keyword:kw,category:FILT.category,auctions:FILT.auctions}:{keyword:kw,auctions:FILT.preAuctions})}
+function drawSearch(){const r=SEARCH[mode],o=$('searchOut');o.replaceChildren();lim=Number(S.budget_usd)||0;incTax=S.include_tax!==false;
+ if(!r){const c=el('div','chips');START[mode].forEach(k=>{const b=btn(k,()=>searchNow(k),'chip');b.dataset.run='';b.disabled=busy;c.append(b)});
+  o.append(el('div','empty',el('h2','',mode==='parts'?'Look up one part':'Look up a prebuilt PC'),el('p','mut',mode==='parts'?'Listings with bad sellers, damage or the wrong model are left out. The rest are sorted by price with shipping.':'Each listing is read and checked against your target: graphics card, processor, RAM, storage and price.'),c));return}
+ const n=r.listings.length;if((r.errors||[]).length)o.append(el('div','msg err',el('b','',many(r.errors.length,'eBay search','eBay searches')+' failed'),'Some listings may be missing. Try again in a few minutes.'));
+ o.append(el('p','sub',`${many(n,'result')} for “${r.keyword}”, from ${(r.scanned||0).toLocaleString()} listings checked.`));
+ if(!n)o.append(el('div','msg',el('b','',`Nothing good for “${r.keyword}”`),r.scanned?'Listings turned up, but none passed the checks. Try a broader name or include auctions.':'eBay has no matching listings. Check the spelling or try a broader name.'));
+ else if(r.mode==='parts'){const ids=last&&last.cheapest?last.cheapest.items.map(i=>i.item_id):[],low=r.listings.find(l=>!l.auction);
+  o.append(group(...r.listings.map(l=>partRow(l,false,[ids.includes(l.item_id)&&el('small','ok','In your cheapest build'),l===low&&el('small','ok','Lowest buy-now price')]))))}
+ else{const by=v=>r.listings.filter(l=>l.verdict===v),m=by('meets'),near=by('near'),un=by('unverified'),au=by('auction');
+  o.append(sec('Meets your target',m.length));m.length?preList(o,m,true):o.append(el('p','foot','None of these meets every part of your target.'));
+  if(near.length){o.append(sec('Near misses',near.length));preList(o,near,false,8)}if(au.length){o.append(sec('Auctions',au.length));preList(o,au)}if(un.length){o.append(sec('Not enough information',un.length));preList(o,un,false,5)}}
+ const sk=Object.entries(r.skipped||{});if(sk.length){const t=sk.reduce((a,x)=>a+x[1],0);o.append(group(row(el('span','',`Why ${t.toLocaleString()} listings were left out`),null,()=>push('Left out',p=>p.append(group(...sk.map(([k,v])=>kv(WHY[k]||k[0].toUpperCase()+k.slice(1),v.toLocaleString(),'num'))))))));o.lastChild.style.marginTop='18px'}
+ markSaved()}
+/* ---------------------------------------------------------------- Watchlist: price watches and saved listings */
+let WL=null,wlBusy=false;
+async function loadWatch(recheck){try{const d=await api('watchlist');WL=d;fetched.watch=Date.now();remember('watch',d);drawWatch()}catch(e){if(!WL){const c=await recall('watch');if(c){WL=c.data;fetched.watch=c.at;placeAway();drawWatch()}}return}
+ if(recheck)await recheckSaved(false)}
+// a recheck or a check of the watches sends the Watchlist back: its alerts are what that run found, recent is the Recent alerts list
+const asWatchlist=d=>Object.assign({},d,{alerts:d.recent||(WL&&WL.alerts)||[]});
+async function recheckSaved(force){if(wlBusy)return;wlBusy=true;try{const d=await api('recheck_saved',!!force);if(d&&Array.isArray(d.saved)){WL=asWatchlist(d);remember('watch',WL);drawWatch('',d.note)}}catch{}finally{wlBusy=false}}
+function watchRow(w){const b=w.best,lead=w.lead,now=lead&&(!b||lead.price<b.total)?lead.price:b?b.total:null;
+ return row([el('b','',w.model_name||w.keyword),el('small','',`${CAT[w.category]||w.category} · ${w.used?'new or used':'new only'} · target ${cash(w.target)}`),
+  lead&&el('small','warn',`${lead.source||'A deal site'} says ${cash(lead.price)}${lead.store?' at '+lead.store:''}`),!b&&!lead&&el('small','',w.note||'Not checked yet')],
+  [now!=null?el('span','amt',money(now)):el('span','mut','–'),now!=null&&(w.hit?el('span','hb','At your price'):el('small','',`${usd(Math.ceil(now-w.target))} to go`)),...pastPrices(w)],()=>watchDetail(w),{label:'Remove',del:true,fn:()=>removeWatch(w)})}
+function watchDetail(w){push(w.model_name||w.keyword,o=>{const b=w.best,lead=w.lead,h=w.history;
+ o.append(el('p','kick','Price watch'),el('h2','dtitle',w.model_name||w.keyword),el('div','pricebox',el('p','big',b?money(b.total):'–'),el('p',w.hit?'ok':'mut',b?(w.hit?'At or under your target':`${usd(Math.ceil(b.total-w.target))} to go`):w.note||'Not checked yet')));
+ if(hasHist(h))o.append(el('div','histbox',h.badge&&el('span','hb',h.badge),spark(h,true),el('p','foot',`The lowest price each day for ${h.window||30} days. Usual: ${money(h.usual)}.`)));
+ o.append(group(kv('Your target',money(w.target),'num'),kv('Kind of part',CAT[w.category]||w.category),kv('Condition',w.used?'New or used':'New only'),kv('Checked',w.checked?ago(w.checked):'Not yet')));
+ if(b)o.append(sec('Best price now'),group(partRow(b)));
+ if(lead)o.append(el('div','msg',el('b','',`${lead.source||'A deal site'} says ${cash(lead.price)}${lead.store?' at '+lead.store:''}`),'A lead, not a listing: check the price on the store’s page.',linkBtn(lead.url,'See the post',false,'btn wide')));
+ o.append(el('div','acts2',btn('Stop watching',()=>{pop();removeWatch(w)},'btn bad')))})}
+function alertRow(a){const u=safeUrl(a.url,false),r=row([el('b','',a.title),el('small','',a.body),a.held&&el('small','warn','Waited for quiet hours to end')],el('small','',ago(a.when)),u?()=>{const x=el('a');x.href=u;x.target='_blank';x.rel='noopener noreferrer';x.click()}:null);return r}
+function savedRow(x){const ebay=x.kind==='ebay',gap=x.now_total!=null&&x.saved_total!=null?x.now_total-x.saved_total:0,hrs=x.ends?(new Date(x.ends)-Date.now())/36e5:NaN;
+ const st=!ebay?el('small','','Can’t be rechecked'):x.status==='gone'?el('small','bad','Ended or sold'):x.status==='saved'?el('small','','Not rechecked yet'):x.status==='ending'?el('small','warn',`Ends in ${hrs<1?'under an hour':many(Math.floor(hrs),'hour')}`):Math.abs(gap)>=.01?el('small',gap<0?'ok':'warn',`${gap<0?'Down':'Up'} ${money(Math.abs(gap))}`):el('small','ok','Still available');
+ return row([el('b','clamp',x.title),el('small','',ebay?'eBay'+(x.condition?' · '+x.condition:''):(x.source||'Deal site')+(x.store?' · '+x.store:'')),el('small','',`Saved ${dayOf(x.saved_at)}`+(x.saved_total!=null?` at ${money(x.saved_total)}`:''))],
+  [ebay&&x.status!=='gone'&&x.now_total!=null?el('span','amt',money(x.now_total)):el('span','mut',ebay?'–':'A lead'),st],()=>savedDetail(x),{label:'Remove',del:true,fn:()=>removeSaved(x)})}
+function savedDetail(x){const ebay=x.kind==='ebay';push(ebay?'Saved listing':'Saved deal',o=>{o.append(el('p','kick',ebay?'Saved from eBay':'Saved lead'),el('h2','dtitle sel',x.title));
+ o.append(group(kv('Saved',dayOf(x.saved_at)),kv('Price when saved',x.saved_total!=null?money(x.saved_total):'Not in the post','num'),ebay&&kv('Price now',x.status==='gone'?'Ended or sold':x.now_total!=null?money(x.now_total):'Not rechecked yet','num'),ebay&&x.checked&&kv('Rechecked',ago(x.checked)),!ebay&&kv('Store',x.store),!ebay&&kv('From',x.source)));
+ if(!ebay)o.append(el('p','foot','Deal posts have no way to recheck them. Check the price on the store’s page.'));
+ o.append(el('div','acts2',linkBtn(x.url,ebay?'Open on eBay':'See the post',ebay),btn('Remove',()=>{pop();removeSaved(x)},'btn bad')))})}
+async function removeWatch(w){let r;try{r=await api('remove_watch',w.id)}catch(e){return trouble(e)}if(r.error)return toast(r.error);toast('Stopped watching.');loadWatch(false)}
+async function removeSaved(x){let r;try{r=await api('unsave_item',x.id||x.key)}catch(e){return trouble(e)}if(r.error)return toast(r.error);savedKeys.delete(x.key);markSaved();loadWatch(false)}
+function drawWatch(note,savedNote){const d=WL,o=$('watchOut');o.replaceChildren();if(!d)return;savedKeys=new Set(d.saved.map(x=>x.key));lim=Number(S.budget_usd)||0;incTax=S.include_tax!==false;
+ const go=btn('Check now',()=>run('watches'),'btn wide go');go.dataset.run='';go.disabled=busy;
+ const al=d.alerts||[];if(al.length)o.append(sec('Recent alerts',btn('Clear',clearAlerts,'')),group(...al.map(alertRow)));
+ o.append(sec('Price watches',`${d.watches.length} of ${d.max_watches}`));
+ if(!d.watches.length)o.append(el('div','hero',el('p','mut','No watches yet. Tap + to watch a part, or open any part and tap Watch for a lower price. You’ll see here when it drops to your price.')));
+ else o.append(group(...d.watches.map(watchRow)),go,el('p','foot',note||(d.checked?`Checked ${ago(d.checked)}.`:'Not checked yet.')+' Swipe a watch left to remove it.'));
+ o.append(sec('Saved listings',`${d.saved.length} of ${d.max_saved}`));
+ if(!d.saved.length)o.append(el('div','hero',el('p','mut','Nothing saved yet. Swipe any listing or deal left and tap Save to keep it here.')));
+ else{o.append(group(...d.saved.slice().reverse().map(savedRow)));const ended=d.saved.filter(x=>x.status==='gone').length;
+  o.append(el('p','foot',savedNote||(d.saved_checked?`eBay listings rechecked ${ago(d.saved_checked)}. Pull down to check again.`:'Pull down to recheck eBay listings.')));if(ended)o.append(btn(`Remove ${many(ended,'ended listing')}`,removeEnded,'btn wide'))}
+ markSaved()}
+async function clearAlerts(){let r;try{r=await api('clear_alerts')}catch(e){return trouble(e)}if(r.error)return toast(r.error);loadWatch(false)}
+async function removeEnded(){let r;try{r=await api('remove_ended')}catch(e){return trouble(e)}if(r.error)return toast(r.error);loadWatch(false)}
+function watchSheet(pre){pre=pre||{};sheet('Watch a price',(o,close)=>{const kw=el('input'),cat=el('select'),tgt=el('input'),msg=el('p','foot',pre.hint||'Price and shipping, before tax.');let usedOk=!!pre.used;
+ kw.id='wkw';kw.value=pre.name||'';kw.placeholder='RX 9070 XT';kw.autocomplete='off';kw.spellcheck=false;kw.setAttribute('autocorrect','off');kw.setAttribute('autocapitalize','characters');
+ cat.id='wcat';cat.append(new Option('Pick one',''),...Object.keys(CAT).map(k=>new Option(CAT[k],k)));cat.value=pre.category||'';
+ tgt.id='wtgt';tgt.inputMode='decimal';tgt.value=pre.target||'';tgt.placeholder='550';
+ const seg=el('div','seg');[['New only',false],['New or used',true]].forEach(([t,v])=>{const b=btn(t,()=>{usedOk=v;[...seg.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)))},'');b.setAttribute('aria-pressed',String(v===usedOk));seg.append(b)});
+ const go=btn('Watch',async()=>{const f={keyword:kw.value,category:cat.value,target:tgt.value.replace(/[$,\s]/g,''),used:usedOk};if(pre.model_key&&kw.value===pre.name){f.model_key=pre.model_key;f.model_name=pre.model_name}
+  const no=t=>{msg.className='foot bad';msg.textContent=t};if(!f.keyword.trim())return no('Type the part to watch.');if(!f.category)return no('Pick the kind of part.');if(!(+f.target>0))return no('Enter the most you want to pay.');
+  go.disabled=true;let r;try{r=await api('add_watch',f)}catch(e){go.disabled=false;return trouble(e)}go.disabled=false;if(r.error)return no(r.error);close();toast('Watching. Tap Check now in the Watchlist to look it up.');WL=null;if(tab==='watch')loadWatch(false)},'btn wide go');
+ const m=el('div','money',tgt);o.append(el('label','f','Part or model'),kw,el('label','f','Kind of part'),cat,el('label','f','Tell me at or under'),m,el('label','f','Condition'),seg,go,msg)},'Cancel')}
+function watchFrom(l){const name=(l.model_name||l.spec_text||'').replace(/\s*\([^)]*\)/g,'').trim()||l.title.slice(0,100);
+ watchSheet({name,model_key:l.model_key||'',model_name:l.model_name||'',category:l.category,target:Math.max(1,Math.round(l.total*.95)),used:used(l),hint:'5% under its price now. Change it if you like.'})}
+/* ---------------------------------------------------------------- Store deals: leads from deal sites and alert emails */
+let DEALS=null,dealsBusy=false;
+async function loadDeals(force){if(dealsBusy)return;dealsBusy=true;if(!DEALS){const c=await recall('deals');if(c&&!DEALS){DEALS=c.data;fetched.store=c.at;drawStore()}}if(!DEALS)$('storeOut').replaceChildren(el('p','sub','Checking the deal sites. This takes about 15 seconds.'));
+ try{const r=await api('store_deals',!!force);if(r.error||!Array.isArray(r.leads)){if(r.error)toast(r.error)}else{DEALS=r;fetched.store=Date.now();remember('deals',r);drawStore()}}catch(e){if(!DEALS)$('storeOut').replaceChildren();placeAway()}finally{dealsBusy=false}}
+function dealRow(d){const x=new Date(d.expires),soon_=d.expires&&!isNaN(x)&&x-Date.now()<3*864e5;
+ return row([el('b','clamp',d.title),d.model&&el('small','',d.model+(d.vram_gb?` · ${d.vram_gb}GB`:'')),el('small','',(d.store||'Store not named')+' · '+d.source+(d.posted?', '+ago(d.posted):''))],
+  [star(),d.price!=null?el('span','amt',money(d.price)):el('span','mut','See post'),soon_&&el('small','warn','Ends '+x.toLocaleDateString('en-US',{month:'short',day:'numeric'}))],()=>dealDetail(d),saveAct('lead',d))}
+function dealDetail(d){push(d.store||'Deal',o=>{o.append(el('p','kick',LCAT[d.category]||'Deal'),el('h2','dtitle sel',d.title),el('div','pricebox',el('p','big',d.price!=null?money(d.price):'–'),el('p','mut',d.price!=null?'From the deal post':'No price in the post')));
+ o.append(group(kv('Store',d.store),kv('From',d.source),d.model&&kv('Model',d.model+(d.vram_gb?` · ${d.vram_gb}GB`:'')),d.posted&&kv('Posted',ago(d.posted)),d.expires&&kv('Ends',dayOf(d.expires))));
+ o.append(el('p','foot','A lead, not a listing: the price comes from a deal post or an alert email, not from the store, so check it on the store’s page. Leads are never used in Best deals.'));
+ o.append(el('div','acts2',linkBtn(d.url,'Open the deal',false),saveBtn('lead',d)))})}
+function drawStore(){const o=$('storeOut'),sel=$('storeSel');o.replaceChildren();if(!DEALS)return;const want=sel.value,stores=[...new Set(DEALS.leads.map(d=>d.store).filter(Boolean))].sort();
+ sel.replaceChildren(new Option('Every store',''),...stores.map(s=>new Option(s,s)));sel.value=stores.includes(want)?want:'';sel.hidden=!stores.length;
+ const rows=DEALS.leads.filter(d=>!sel.value||d.store===sel.value),w=new Date(DEALS.when),src=DEALS.sources||[],bad=src.filter(s=>!s.ok);
+ $('storeSub').textContent=(isNaN(w)?'':`Checked ${when(w)}. `)+'Leads from deal posts and price alerts. Check each price on the store’s page.';
+ if(bad.length)o.append(el('div','msg err',el('b','',`${bad.length} of ${src.length} sources couldn’t be checked`),'The rest are below.'));
+ if(!rows.length)o.append(el('div','hero',el('p','mut',sel.value?`Nothing at ${sel.value} right now. Deals come and go, so check again later.`:'No current post matches your target. Deals come and go, so check again later.')));
+ for(const c of Object.keys(LCAT)){const g=rows.filter(d=>d.category===c);if(g.length)o.append(sec(LCAT[c],g.length),group(...g.map(dealRow)))}
+ o.append(group(row(el('span','','Where these come from'),null,()=>push('Sources',p=>{p.append(group(...src.map(s=>kv(s.name,s.ok?many(s.count,'deal'):'Couldn’t check',s.ok?'':'warn'))));p.append(el('p','foot','Price alerts from PCPartPicker, Slickdeals and others come from the alert inbox, set up on your Mac.'))}))));o.lastChild.style.marginTop='22px';markSaved()}
+/* ---------------------------------------------------------------- More: this iPhone's things */
+function drawMore(){const o=$('moreOut');o.replaceChildren();const G=S||{};
+ o.append(sec('Connection'),group(kv('Your Mac',offline?'Not reachable':'Connected',offline?'warn':'ok'),row(el('span','','When your Mac isn’t reachable'),null,helpSheet),kv('Version',VERSION||'–','num')));
+ const nb=el('div');o.append(sec('Notifications'),nb);drawNotes(nb);
+ if(S&&S.budget_usd)o.append(sec('What you’re looking for'),group(kv('Most you want to spend',`${usd(G.budget_usd)} ${G.include_tax!==false?'with tax':'before tax'}`),kv('Graphics memory',`${G.min_gpu_vram_gb}GB or more`),
+  kv('Graphics card brand',G.gpu_nvidia===false?'AMD':G.gpu_amd===false?'NVIDIA':'NVIDIA or AMD'),kv('RAM',`${G.ram_gb}GB or more`),kv('Storage',`${G.storage_tb}TB or more`),kv('“Used” listings',G.include_plain_used?'Included':'Left out')),
+  el('p','foot','Change these on your Mac, in Settings. Your eBay keys and alert inbox stay on the Mac.'));
+ if(!STANDALONE)o.append(sec('Home Screen'),el('div','hero',el('p','','Tap Share ',ico('share'),' in Safari, then Add to Home Screen. PC Deal Hunter then opens full screen, like an app.')))}
+/* ---------------------------------------------------------------- notifications on this iPhone (Web Push, from the Mac's automatic checks)
+   iOS only allows them from the Home Screen app, and only after a tap: the switch asks for permission straight from that tap. */
+const CAN_PUSH='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;let PUSH=null;
+function toggle(label,on,fn,sub){const i=el('input','switch');i.type='checkbox';i.setAttribute('role','switch');i.checked=!!on;i.onchange=()=>fn(i.checked,i);
+ const l=el('label','row',el('div','main',label,sub&&el('small','',sub)),i);return el('li','',l)}
+function b64bytes(s){const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function pushReg(){return reg||await soon(navigator.serviceWorker.ready,5000)}
+async function currentSub(){try{return await (await pushReg()).pushManager.getSubscription()}catch{return null}}
+async function subscribe(){const r=await pushReg(),key=b64bytes(PUSH.key);let sub=await r.pushManager.getSubscription();
+ const k=sub&&sub.options&&sub.options.applicationServerKey,same=!k||(a=>a.length===key.length&&a.every((v,i)=>v===key[i]))(new Uint8Array(k));
+ if(sub&&!same){await sub.unsubscribe();sub=null}if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+ const res=await api('push_on',sub.toJSON());if(res.error)throw new Error(res.error)}
+async function pushOn(o){let perm;try{perm=await(Notification.permission==='granted'?'granted':Notification.requestPermission())}catch{perm='default'}   // asked from the tap itself
+ if(perm!=='granted'){toast(perm==='denied'?'Notifications are blocked. Allow them in the iPhone’s Settings › Notifications › Deal Hunter.':'Notifications stay off.');return drawNotes(o)}
+ try{await subscribe();store.set('dh_push','1');toast('Notifications are on.')}catch(e){toast(e instanceof Offline?'Your Mac isn’t reachable right now.':'Notifications couldn’t be turned on. '+(e&&e.message||''))}drawNotes(o)}
+async function pushOff(o){store.set('dh_push','');try{const sub=await currentSub();if(sub)await sub.unsubscribe()}catch{}try{await api('push_off')}catch(e){trouble(e)}
+ if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});toast('Notifications are off.');drawNotes(o)}
+async function setNote(k,v,i){let r;try{r=await api('save_settings',{[k]:v})}catch(e){i.checked=!v;return trouble(e)}if(r.error){i.checked=!v;return toast(r.error)}S[k]=v;if(PUSH)PUSH.settings[k]=v}
+async function drawNotes(o){o.replaceChildren(el('p','foot','Checking…'));
+ if(!STANDALONE)return o.replaceChildren(group(kv('Notifications','Home Screen app only')),el('p','foot','The iPhone only lets apps on the Home Screen send notifications. In Safari, tap Share ',ico('share'),', then Add to Home Screen. Open PC Deal Hunter from the new icon and turn them on there.'));
+ if(!CAN_PUSH)return o.replaceChildren(group(kv('Notifications','Not available')),el('p','foot','This iPhone can’t get notifications from Home Screen apps. It needs iOS 16.4 or later.'));
+ if(Notification.permission==='denied')return o.replaceChildren(group(kv('Notifications','Blocked','warn')),el('p','foot','Notifications are turned off for Deal Hunter in the iPhone’s settings. To allow them: Settings › Notifications › Deal Hunter.'));
+ try{PUSH=await api('push_status')}catch(e){return o.replaceChildren(el('p','foot','Your Mac isn’t reachable, so notifications can’t be changed right now.'))}
+ const sub=await currentSub(),on=!!(PUSH.on&&sub&&Notification.permission==='granted'),N=PUSH.settings||{};
+ const parts=[group(toggle('Notifications on this iPhone',on,c=>c?pushOn(o):pushOff(o)))];
+ if(on){parts.push(el('p','foot','Tell me when'),group(toggle('A watch reaches your price',N.notify_watch,(v,i)=>setNote('notify_watch',v,i)),toggle('A saved listing changes',N.notify_saved,(v,i)=>setNote('notify_saved',v,i)),
+   toggle('The best build or prebuilt gets cheaper',N.notify_build,(v,i)=>setNote('notify_build',v,i))),group(toggle('Quiet hours',N.quiet_hours,(v,i)=>setNote('quiet_hours',v,i),'11 PM to 8 AM. Alerts wait in the Watchlist.')));
+  const t=btn('Send a test notification',async()=>{t.disabled=true;let r;try{r=await api('push_test')}catch(e){t.disabled=false;return trouble(e)}t.disabled=false;toast(r.error||'Sent. It arrives in a few seconds.')},'btn wide');parts.push(t)}
+ if(!PUSH.mac_on)parts.push(el('p','foot warn','Your Mac isn’t sending alerts to the iPhone. On the Mac: Settings › Notifications › Also send alerts to my iPhone.'));
+ parts.push(el('p','foot','Alerts come from your Mac’s automatic checks. They arrive even when this iPhone isn’t on Tailscale, as long as the Mac is awake and online. These choices are shared with the Mac’s pop-ups.'));
+ parts.slice(1).forEach(x=>{if(x.classList.contains('group'))x.style.marginTop='10px'});o.replaceChildren(...parts)}
+function seenAlerts(){if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});api('alerts_seen').catch(()=>{})}
+/* a tapped notification opens its screen: the watch, the saved listing, or Deals */
+async function openFrom(x){if(!x||typeof x!=='object'||pairingShown)return;const t=x.tab==='compare'||x.tab==='deals'?'deals':'watch';showTab(t);if(t!=='watch'||!(x.watch||x.saved))return;
+ if(!WL)await loadWatch(false);if(!WL)return;const w=x.watch&&WL.watches.find(y=>y.id===x.watch),v=x.saved&&WL.saved.find(y=>y.key===x.saved);if(w)watchDetail(w);else if(v)savedDetail(v)}
+/* ---------------------------------------------------------------- export a build: Copy uses the share sheet */
+function exportSheet(x){const label=`${x.name}: ${x.s.gpu}`,got={};sheet('Export',o=>{const st=el('p','foot','Getting it ready…'),list=el('div');
+ const b=[['text','Copy as text'],['markdown','Copy for Reddit / Discord'],['csv','Save as CSV'],['pcpartpicker','Find on PCPartPicker']].map(([k,t])=>{const e=btn(t,()=>use(k),'btn wide');e.disabled=true;return e});
+ o.append(...b,st,list);
+ Promise.all(['text','markdown','csv','pcpartpicker'].map(k=>api('export_text',k,x.b,label,(last&&last.when)||'').then(r=>{if(r.error)throw new Error(r.error);got[k]=r})))
+  .then(()=>{b.forEach(e=>{e.disabled=false});st.textContent='Copy opens the share sheet, where you can copy it, message it or save it.'}).catch(e=>{st.className='foot bad';st.textContent=e instanceof Offline?'Your Mac isn’t reachable right now.':String(e.message||e)});
+ function use(k){const r=got[k];if(!r)return;if(k==='pcpartpicker')return finder(list,r.parts);   // share straight from the tap: iOS only shares during one
+  if(k==='csv'){const f=new File([r.text],r.name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:r.name}).catch(()=>{});return}
+   const a=el('a');a.href=URL.createObjectURL(f);a.download=r.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);return}
+  if(navigator.share){navigator.share({text:r.text}).catch(()=>{});return}navigator.clipboard.writeText(r.text).then(()=>toast('Copied')).catch(()=>toast('Couldn’t copy it.'))}})}
+function finder(o,parts){o.replaceChildren(el('p','foot','PCPartPicker can’t import a list. Open each part there and add it to a list: it checks the parts fit together.'));
+ parts.forEach(p=>{const ck=el('input');ck.type='checkbox';ck.setAttribute('aria-label','Added '+p.model);const r=el('div','check',el('label','ckl',ck),el('span','',el('b','',p.part+': '),p.model));ck.onchange=()=>r.classList.toggle('done',ck.checked);
+  const a=linkBtn(p.url,'Find',false,'btn');if(a){a.onclick=()=>{ck.checked=true;r.classList.add('done')};r.append(a)}o.append(r)})}
+/* ---------------------------------------------------------------- pairing */
+let pairingShown=false;
+function unpaired(why){if(pairingShown)return;forgetData();pairScreen('',{text:why||'This iPhone isn’t paired with your Mac.'})}
+function pairScreen(code,note){pairingShown=true;const p=$('pairing');p.hidden=false;const i=el('input');i.id='code';i.value=code||'';i.autocomplete='one-time-code';i.setAttribute('autocapitalize','characters');i.spellcheck=false;i.setAttribute('autocorrect','off');i.maxLength=12;i.setAttribute('aria-label','Pairing code');i.placeholder='ABCD-EFGH';
+ const say=el('p',note&&note.text?'foot bad':'foot','');if(note)say.textContent=note.text;say.setAttribute('role','status');const img=el('img');img.src='/icons/icon-180.png';img.alt='';
+ const go=btn('Pair this iPhone',async()=>{if(!i.value.trim()){i.focus();return}go.disabled=true;say.className='foot';say.textContent='Pairing…';let r;
+  try{r=await post('/api/pair',{code:i.value,app:STANDALONE?'home':'safari'})}catch(e){r={error:'Your Mac didn’t answer. Check that Tailscale is connected on this iPhone.'}}go.disabled=false;
+  if(r.error){say.className='foot bad';say.textContent=r.error;return}p.hidden=true;pairingShown=false;start()},'btn wide go');
+ p.replaceChildren(img,el('h1','','Pair this iPhone'),el('p','mut','On your Mac, open PC Deal Hunter, then Settings › iPhone › Pair a phone. Type the code it shows here.'),el('label','f','Code'),i,go,say,
+  el('p','foot',STANDALONE?'The Home Screen app is paired on its own, even if Safari already is.':'Tailscale needs to be connected on this iPhone.'));if(code)go.click()}
+/* ---------------------------------------------------------------- starting, and staying up to date */
+let reg=null,started=false,lastRefresh=0,openAfter=null;
+async function start(){started=true;let st=null;
+ try{st=await api('get_state');remember('state',st);fetched.deals=Date.now()}catch(e){if(e instanceof Unpaired)return;const c=await recall('state');if(c){st=c.data;fetched.deals=c.at}}
+ if(st){ST=st;S=st.settings||{};tax=st.tax??.06;HOSTS=(st.link_hosts||[]).length?st.link_hosts:['ebay.com'];savedKeys=new Set(st.saved_keys||[]);last=st.last||null}
+ drawDeals();for(const k of['parts','prebuilt']){const c=await recall('search-'+k);if(c&&!SEARCH[k]){SEARCH[k]=c.data;fetched.search=c.at}}setMode(mode);placeAway();lastRefresh=Date.now();
+ if(!st&&offline)$('dealsOut').replaceChildren(el('div','hero',el('h2','','Your Mac isn’t reachable'),el('p','mut','And there are no saved results on this iPhone yet. Check that Tailscale is connected here and that the Mac is awake.'),btn('Try again',()=>start(),'btn wide go')));
+ try{const j=await api('status');if(j.state==='running'){busy=true;kindNow=sessionStorage.getItem('dh_kind')||'compare';showProg(kindNow,j.text,j.done,j.total);poll()}}catch{}
+ if(STANDALONE&&CAN_PUSH&&store.get('dh_push')==='1'&&Notification.permission==='granted')api('push_status').then(s=>{PUSH=s;if(!s.on)return subscribe()}).catch(()=>{});   // the Mac lost it: give it again
+ if(openAfter){const x=openAfter;openAfter=null;openFrom(x)}}
+async function checkVersion(){if(PREVIEW)return;let h=null;try{h=await (await soon(fetch('/healthz',{cache:'no-store'}),5000)).json()}catch{}if(!h||!h.build||h.build===BUILD)return;
+ try{if(sessionStorage.getItem('dh_reload')===h.build)return;sessionStorage.setItem('dh_reload',h.build)}catch{}try{if(reg)await reg.update()}catch{}location.reload()}   // the new page comes straight from the Mac
+function boot(){TABS.forEach(([k,t])=>{const b=btn('',()=>showTab(k),'');b.dataset.t=k;b.append(ico(k),el('span','',t));if(k===tab)b.setAttribute('aria-current','page');$('tabbar').append(b)});
+ let o=makePane('deals','Deals');o.append(box('dealsTop'),box('dealsErr'),box('dealsOut'));
+ const plus=btn('',()=>watchSheet(),'navb');plus.append(ico('plus'));plus.setAttribute('aria-label','Watch a price');
+ o=makePane('search','Search');const seg=el('div','seg');seg.id='seg';[['parts','Parts'],['prebuilt','Prebuilts']].forEach(([m,t])=>{const b=btn(t,()=>setMode(m),'');b.dataset.m=m;seg.append(b)});
+ const kw=el('input');kw.id='kw';kw.type='search';kw.enterKeyHint='search';kw.autocomplete='off';kw.spellcheck=false;kw.setAttribute('autocorrect','off');kw.setAttribute('aria-label','Search for');
+ const filt=btn('',filterSheet,'btn');filt.id='filt';filt.append(ico('filter'),el('span','',''));filt.setAttribute('aria-label','Filters');
+ const form=el('form','',el('div','',kw),filt);form.style.cssText='display:flex;gap:8px;margin:12px 0 4px';form.firstChild.style.flex='1';form.onsubmit=e=>{e.preventDefault();searchNow()};
+ o.append(seg,form,box('searchErr'),box('searchOut'));
+ o=makePane('watch','Watchlist',plus);o.append(box('watchErr'),box('watchOut'));
+ o=makePane('store','Store deals');const sel=box('storeSel','select');sel.setAttribute('aria-label','Store');sel.hidden=true;sel.onchange=drawStore;o.append(box('storeSub','p','sub'),sel,box('storeOut'));
+ o=makePane('more','More');o.append(box('moreOut'));
+ pullToRefresh($('p_deals'),async()=>{const st=await api('get_state');ST=st;S=st.settings||{};last=st.last||null;savedKeys=new Set(st.saved_keys||[]);remember('state',st);fetched.deals=Date.now();drawDeals()});
+ pullToRefresh($('p_watch'),async()=>{await loadWatch(false);await recheckSaved(true)});pullToRefresh($('p_store'),()=>loadDeals(true));
+ $('awayWhy').onclick=helpSheet;
+ if('serviceWorker' in navigator&&!PREVIEW)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>{reg=r}).catch(()=>{});
+ const seen=store.get('dh_version');if(VERSION&&seen&&seen!==VERSION)setTimeout(()=>toast('Updated to '+VERSION),700);if(VERSION)store.set('dh_version',VERSION);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;checkVersion();if(reg)reg.update().catch(()=>{});
+  if(started&&!pairingShown&&Date.now()-lastRefresh>60000){lastRefresh=Date.now();api('get_state').then(st=>{ST=st;S=st.settings||{};last=st.last||null;remember('state',st);fetched.deals=Date.now();drawDeals()}).catch(()=>{});if(tab==='watch')loadWatch(false)}});
+ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.open)openFrom(e.data.open)});
+ const oh=/^#open=(.+)$/.exec(location.hash);if(oh){try{openAfter=JSON.parse(decodeURIComponent(oh[1]))}catch{}history.replaceState(null,'','/')}   // opened by a tapped notification
+ const m=/^#c=([A-Za-z0-9-]{4,20})$/.exec(location.hash);   // a pairing link from the Mac's QR code: use the code, then forget it
+ if(m||location.pathname==='/pair'){history.replaceState(null,'','/');return pairScreen(m?m[1]:'')}
+ checkVersion();start()}
+boot();
+</script></body></html>

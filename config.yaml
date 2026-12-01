@@ -1,0 +1,169 @@
+# eBay-only deal hunter. Credentials go in .env, never here.
+# Search terms and price ranges are worked out from the target (dealhunter/plan.py).
+
+# zip: an example (10001 is New York). Enter your own ZIP code in the app's Settings. It's sent to eBay to get shipping costs.
+# tax_rate: your state's sales tax, for example 0.06 for 6%. 0 leaves tax out of the totals.
+location: {zip: "10001", tax_rate: 0}
+
+# A prebuilt "meets target" only if all of these hold. Listings are sorted by item price + shipping.
+target:
+  budget_usd: 1800
+  include_tax: true          # estimated sales tax counts toward the budget
+  min_gpu_perf: 35           # RTX 4070 / RX 7800 XT class (see gpu_table)
+  min_gpu_vram_gb: 16        # 12GB cards (RTX 4070, 5070...) show as near misses
+  ram_gb: 32
+  storage_tb: 1
+  # near-miss limits
+  near_gpu_perf: 26
+  near_ram_gb: 16
+  near_over_budget_pct: 10
+  near_max_misses: 2
+
+seller: {min_feedback_pct: 98, min_ratings: 50}
+
+# eBay condition IDs. 1000 New, 1500 Open box, 2000 Certified refurbished,
+# 2010/2020/2030 Excellent/Very Good/Good refurbished, 2500 Seller refurbished,
+# 2750/2990 Like New / Pre-owned Excellent, 4000 Very Good.
+# 3000 is ungraded "Used" (included unless --graded-only). 7000 (for parts) is never allowed.
+conditions:
+  include_plain_used: true
+  allowed_ids: [1000, 1500, 2000, 2010, 2020, 2030, 2500, 2750, 2990, 4000]
+
+search:
+  max_results: 25            # listings shown per group
+  max_detail_lookups: 120    # getItem calls per search
+  pages: 5                   # 200 results each
+  workers: 5                 # searches run at the same time in a comparison
+
+parts:
+  new_only: [psu, ssd, motherboard]   # from the original brief
+  used_ram_brands: [Corsair, G.Skill, GSkill, "G Skill", Kingston, Crucial, TeamGroup, Team Group, T-Force, Patriot, XPG, ADATA]
+  # Builds only use power supplies and SSDs from these brands (a bad one can damage or lose everything else).
+  psu_brands: [Corsair, Seasonic, EVGA, MSI, ASUS, be quiet, Cooler Master, Thermaltake, NZXT, Super Flower, FSP, SilverStone, DeepCool, Montech, Phanteks, Lian Li,
+               ASRock, Gigabyte, AORUS, XPG, ADATA, Antec, Cougar, Enermax, Fractal, Fractal Design, Segotep, SAMA, darkFlash, Rosewill, Zalman, Aerocool, HYTE, InWin]
+  ssd_brands: [Samsung, WD, WD_BLACK, Western Digital, SanDisk, Crucial, Micron, SK hynix, Solidigm, Kingston, Seagate, Corsair, Sabrent, TeamGroup, Team Group, T-Force, XPG, ADATA,
+               Lexar, Patriot, Silicon Power, PNY, Kioxia, Intel, Gigabyte, MSI, Acer, HP, Addlink, Inland, Viper, Mushkin, Netac, Fanxiang]
+  # Most the "fastest" build will add to each part when spending leftover budget.
+  upgrade_caps: {ssd: 150, psu: 60, ram: 120}
+  scam_below_median: 0.5     # left out of builds when under half the usual price
+  check_below_median: 0.65   # kept, with a "check carefully" note
+
+prebuilt:
+  max_option_listings: 120   # configurable listings opened per search
+  max_options_per_listing: 2
+
+reject_phrases:
+  # Sale conditions: reject wherever they appear.
+  strong: ["for parts", "parts only", "parts or repair", "parts/repair", "for repair", "needs repair", "as-is", "untested", "not tested",
+           "no display", "no video output", "no signal", "no power", "won't turn on", "won't power on", "does not power on", "doesn't power on", "will not turn on", "does not turn on",
+           "won't boot", "will not boot", "does not boot", "doesn't boot", "no post", "artifacting", "artifacts", "artifact",
+           "not functional", "nonfunctional", "non functional", "bent pin", "water damage", "water damaged", "crashes", "overheats",
+           "fan rattle", "fan grinding", "engineering sample", "bios locked", "port dead", "dead port", "incomplete", "black screen", "grinding noise",
+           "needs fan", "needs new fan", "missing fan", "missing heatsink", "no heatsink", "missing io shield", "missing i/o shield", "salvage",
+           "no mounting hardware"]
+  # Also used in return policies, so ignored in sentences about returns, refunds or shipping.
+  weak: ["not working", "non working", "nonworking", "doesn't work", "does not work", "doesnt work", "defective", "faulty", "broken", "cracked",
+         "dead", "damaged", "missing side panel", "missing side door", "missing glass", "missing tempered glass"]
+  title_only: ["box only", "photo only", "empty box", "must read", "please read", "read description", "read desc", "read details"]
+  prebuilt: ["no gpu", "no graphics card", "no video card", "no graphic card", "case only", "no os drive", "no storage", "no ram",
+             "no boot drive", "ssd not included", "ram not included", "no ssd", "no hard drive"]
+  prebuilt_title_only: ["pc shell", "computer shell", "empty shell", "shell only", "barebone", "no drive", "no hdd", "no cpu", "no processor", "no psu", "case for", "laptop", "notebook",
+                        "motherboard combo", "cpu combo"]
+
+requirements:
+  min_gpu_vram_gb: 16
+  min_gpu_relative_perf: 35  # RTX 4070 / RX 7800 XT class
+  gpu_brands: [nvidia, amd]  # graphics card brands to consider (the app's Settings can narrow this)
+  ram_min_gb: 32
+  ram_type: DDR5
+  ram_sticks: 2              # 2x16 or 2x24 etc.
+  ram_preferred_speed_mts: 6000
+  ram_preferred_cl_range: [30, 36]
+  ssd_min_tb: 1
+  ssd_min_pcie_gen: 4
+  psu_min_watts: 850
+  psu_min_rating: Gold       # Bronze < Gold < Platinum < Titanium
+  psu_headroom_factor: 1.4   # PSU watts must be >= estimated system draw x this
+  board_min_m2_slots: 2
+  board_min_dimm_slots: 4
+  allowed_sockets: [AM5, LGA1851]   # AM5 preferred; no AM4 / DDR4 platforms
+  preferred_socket: AM5
+  intel_must_win_by_usd: 75  # Intel platform only chosen if it beats AM5 by this much
+
+# Relative 4K performance with upscaling. EDITABLE ESTIMATES, higher is better (5090 = 100).
+# They follow the order in the original brief and public 4K reviews.
+gpu_table:
+  rtx-5090:          {name: "GeForce RTX 5090",          perf: 100, vram_gb: 32, tbp_w: 575}
+  rtx-4090:          {name: "GeForce RTX 4090",          perf: 79,  vram_gb: 24, tbp_w: 450}
+  rtx-5080:          {name: "GeForce RTX 5080",          perf: 66,  vram_gb: 16, tbp_w: 360}
+  rtx-4080-super:    {name: "GeForce RTX 4080 Super",    perf: 60,  vram_gb: 16, tbp_w: 320}
+  rtx-4080:          {name: "GeForce RTX 4080",          perf: 59,  vram_gb: 16, tbp_w: 320}
+  rx-7900-xtx:       {name: "Radeon RX 7900 XTX",        perf: 59,  vram_gb: 24, tbp_w: 355}
+  rtx-5070-ti:       {name: "GeForce RTX 5070 Ti",       perf: 57,  vram_gb: 16, tbp_w: 300}
+  rx-9070-xt:        {name: "Radeon RX 9070 XT",         perf: 54,  vram_gb: 16, tbp_w: 304}
+  rx-7900-xt:        {name: "Radeon RX 7900 XT",         perf: 50,  vram_gb: 20, tbp_w: 315}
+  rtx-4070-ti-super: {name: "GeForce RTX 4070 Ti Super", perf: 50,  vram_gb: 16, tbp_w: 285}
+  rx-9070:           {name: "Radeon RX 9070",            perf: 48,  vram_gb: 16, tbp_w: 220}
+  rx-7900-gre:       {name: "Radeon RX 7900 GRE",        perf: 41,  vram_gb: 16, tbp_w: 260}
+  rx-7800-xt:        {name: "Radeon RX 7800 XT",         perf: 38,  vram_gb: 16, tbp_w: 263}
+  rtx-4070-ti:       {name: "GeForce RTX 4070 Ti",       perf: 44,  vram_gb: 12, tbp_w: 285}
+  rtx-5070:          {name: "GeForce RTX 5070",          perf: 43,  vram_gb: 12, tbp_w: 250}
+  rtx-4070-super:    {name: "GeForce RTX 4070 Super",    perf: 42,  vram_gb: 12, tbp_w: 220}
+  rtx-4070:          {name: "GeForce RTX 4070",          perf: 36,  vram_gb: 12, tbp_w: 200}
+  rx-7700-xt:        {name: "Radeon RX 7700 XT",         perf: 31,  vram_gb: 12, tbp_w: 245}
+  rtx-5060-ti-16:    {name: "GeForce RTX 5060 Ti 16GB",  perf: 32,  vram_gb: 16, tbp_w: 180}
+  rx-9060-xt-16:     {name: "Radeon RX 9060 XT 16GB",    perf: 30,  vram_gb: 16, tbp_w: 160}
+  rtx-4060-ti-16:    {name: "GeForce RTX 4060 Ti 16GB",  perf: 26,  vram_gb: 16, tbp_w: 165}
+  # Older cards: recognized in prebuilts (shown as near misses), never used in parts builds.
+  rtx-3090-ti: {name: "GeForce RTX 3090 Ti", perf: 44, vram_gb: 24, tbp_w: 450, older: true}
+  rtx-3090:    {name: "GeForce RTX 3090",    perf: 40, vram_gb: 24, tbp_w: 350, older: true}
+  rtx-3080-ti: {name: "GeForce RTX 3080 Ti", perf: 39, vram_gb: 12, tbp_w: 350, older: true}
+  rtx-3080:    {name: "GeForce RTX 3080",    perf: 36, vram_gb: 10, tbp_w: 320, older: true}
+  rx-6950-xt:  {name: "Radeon RX 6950 XT",   perf: 40, vram_gb: 16, tbp_w: 335, older: true}
+  rx-6900-xt:  {name: "Radeon RX 6900 XT",   perf: 37, vram_gb: 16, tbp_w: 300, older: true}
+  rx-6800-xt:  {name: "Radeon RX 6800 XT",   perf: 35, vram_gb: 16, tbp_w: 300, older: true}
+
+# CPUs the optimizer may pick. At 4K the GPU is the bottleneck, so the cheapest
+# acceptable CPU wins. ppt_w = package power used for PSU sizing.
+cpu_table:
+  ryzen-5-7500f:   {name: "Ryzen 5 7500F",   socket: AM5, ppt_w: 88,  includes_cooler: false}
+  ryzen-5-7500x3d: {name: "Ryzen 5 7500X3D", socket: AM5, ppt_w: 88,  includes_cooler: false}
+  ryzen-5-7600:    {name: "Ryzen 5 7600",    socket: AM5, ppt_w: 88,  includes_cooler: true}
+  ryzen-5-7600x:   {name: "Ryzen 5 7600X",   socket: AM5, ppt_w: 142, includes_cooler: false}
+  ryzen-5-9600:    {name: "Ryzen 5 9600",    socket: AM5, ppt_w: 88,  includes_cooler: false}
+  ryzen-5-9600x:   {name: "Ryzen 5 9600X",   socket: AM5, ppt_w: 88,  includes_cooler: false}
+  ryzen-5-7600x3d: {name: "Ryzen 5 7600X3D", socket: AM5, ppt_w: 88,  includes_cooler: false}
+  ryzen-7-7700:    {name: "Ryzen 7 7700",    socket: AM5, ppt_w: 88,  includes_cooler: true}
+  ryzen-7-7700x:   {name: "Ryzen 7 7700X",   socket: AM5, ppt_w: 142, includes_cooler: false}
+  ryzen-7-9700x:   {name: "Ryzen 7 9700X",   socket: AM5, ppt_w: 88,  includes_cooler: false}
+  ryzen-7-7800x3d: {name: "Ryzen 7 7800X3D", socket: AM5, ppt_w: 162, includes_cooler: false}
+  ryzen-7-9800x3d: {name: "Ryzen 7 9800X3D", socket: AM5, ppt_w: 162, includes_cooler: false}
+  core-ultra-5-245k: {name: "Core Ultra 5 245K", socket: LGA1851, ppt_w: 159, includes_cooler: false}
+  core-ultra-7-265k: {name: "Core Ultra 7 265K", socket: LGA1851, ppt_w: 250, includes_cooler: false}
+
+watch: {interval_minutes: 240}
+
+# Store deals: leads from deal-site feeds and price-alert emails (the Store deals tab, and `python dealhunter.py leads`).
+# Leads are never used in builds: their prices come from a deal post or an alert email, not from the store's own listing.
+leads:
+  max_age_days: 21           # older posts are left out
+  refresh_minutes: 15        # the app reuses results this recent instead of asking the sites again
+  delay_seconds: 2.5         # pause between requests to the same site (DealNews asks for 2)
+  # Official RSS feeds only. Each site's robots.txt is checked first; a feed it disallows is skipped.
+  feeds:
+    - {name: "DealNews: PC parts",           url: "https://www.dealnews.com/c93/Computers/Upgrades-Components/?rss=1"}
+    - {name: "DealNews: graphics cards",     url: "https://www.dealnews.com/c113/Computers/Upgrades-Components/Video-Cards/?rss=1"}
+    - {name: "DealNews: gaming desktops",    url: "https://www.dealnews.com/c48/Computers/Desktops/f31/Gaming/?rss=1"}
+    - {name: "DealNews: Best Buy computers", url: "https://www.dealnews.com/c39/Computers/s560/Best-Buy/?rss=1"}
+    - {name: "Tom's Hardware: deals",        url: "https://www.tomshardware.com/feeds/articletype/deals"}
+  # Price-alert emails, read from a mailbox you set up for them (README: "Alert inbox"). Opened read-only.
+  inbox:
+    days: 14                 # emails this recent
+    max_messages: 150
+    folder: INBOX
+    senders:                 # email domain: name shown in the app
+      pcpartpicker.com: PCPartPicker
+      slickdeals.net: Slickdeals
+      dealnews.com: DealNews
+      camelcamelcamel.com: camelcamelcamel
+      keepa.com: Keepa
